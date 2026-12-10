@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EvanStudiosDev – AI & Software Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-darker: #050505;
+    --accent: #0ff;
+    --text-primary: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --card-bg: #111;
+    --border-radius: .5rem;
+    --transition: .3s ease;
+    --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+*,
+*::before,
+*::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+a { color: var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.container { max-width:1200px; margin:auto; padding:1rem; }
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1rem 0;
+}
+header h1 { font-size:1.8rem; color:var(--accent); }
+nav ul { list-style:none; display:flex; gap:1.5rem; }
+nav a { font-weight:500; }
+.hero {
+    min-height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg, #001122, #001b33);
+}
+.hero h2 { font-size:2.5rem; margin-bottom:.5rem; }
+.hero p { font-size:1.2rem; margin-bottom:1.5rem; color:var(--text-muted); }
+.btn {
+    display:inline-block;
+    padding:.75rem 1.5rem;
+    background:var(--accent);
+    color:#000;
+    border:none;
+    border-radius:var(--border-radius);
+    cursor:pointer;
+    font-weight:600;
+    transition:var(--transition);
+}
+.btn:hover { opacity:.9; }
+section { padding:3rem 0; }
+section:nth-child(even) { background:var(--bg-darker); }
+h3 { font-size:2rem; margin-bottom:1rem; text-align:center; color:var(--accent); }
+.grid {
+    display:grid;
+    gap:1.5rem;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+}
+.card {
+    background:var(--card-bg);
+    padding:1.5rem;
+    border-radius:var(--border-radius);
+    box-shadow:0 2px 8px rgba(0,0,0,.4);
+}
+.card h4 { margin-bottom:.5rem; color:var(--accent); }
+.card p { color:var(--text-muted); font-size:.95rem; }
+footer {
+    text-align:center;
+    padding:2rem 0;
+    font-size:.9rem;
+    color:var(--text-muted);
+}
+input, select, textarea {
+    width:100%;
+    padding:.6rem;
+    margin-top:.4rem;
+    border:1px solid #333;
+    border-radius:var(--border-radius);
+    background:#111;
+    color:var(--text-primary);
+}
+input:focus, select:focus, textarea:focus {
+    outline:none;
+    border-color:var(--accent);
+}
+label { margin-top:.8rem; display:block; font-weight:500; }
+.modal {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:1rem;
+}
+.modal.active { display:flex; }
+.modal-content {
+    background:var(--card-bg);
+    padding:2rem;
+    border-radius:var(--border-radius);
+    max-width:500px;
+    width:100%;
+    position:relative;
+}
+.modal-close {
+    position:absolute;
+    top:.5rem;
+    right:.5rem;
+    background:none;
+    border:none;
+    font-size:1.2rem;
+    color:var(--text-muted);
+    cursor:pointer;
+}
+@media (max-width:600px){
+    .hero h2 { font-size:2rem; }
+    .hero p { font-size:1rem; }
+}
+</style>
+</head>
+<body>
+<header class="container">
+    <h1>EvanStudiosDev</h1>
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#calculator">Calculator</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Future‑Ready AI & Software Solutions</h2>
+    <p>Crafting intelligent, scalable products from Swansea to the world.</p>
+    <button class="btn" id="openCalc">Estimate Your Project</button>
+</section>
+
+<section id="about" class="container">
+    <h3>About Us</h3>
+    <div class="grid">
+        <div class="card">
+            <h4>Our Vision</h4>
+            <p>Empower businesses with cutting‑edge AI, web, and mobile solutions that drive growth and innovation.</p>
+        </div>
+        <div class="card">
+            <h4>Our Team</h4>
+            <p>Seasoned developers, data scientists, and designers working together to turn ideas into reality.</p>
+        </div>
+        <div class="card">
+            <h4>Why Choose Us?</h4>
+            <p>Transparent pricing, rapid prototyping, and a commitment to ethical AI development.</p>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="container">
+    <h3>Our Services</h3>
+    <div class="grid">
+        <div class="card">
+            <h4>AI & Machine Learning</h4>
+            <p>Custom models, predictive analytics, chat‑bots, and automation pipelines.</p>
+        </div>
+        <div class="card">
+            <h4>Web Development</h4>
+            <p>Responsive, performant, SEO‑friendly sites built with modern stacks.</p>
+        </div>
+        <div class="card">
+            <h4>Mobile Apps</h4>
+            <p>Native & cross‑platform apps with sleek UI/UX and backend integration.</p>
+        </div>
+        <div class="card">
+            <h4>Cloud & DevOps</h4>
+            <p>Scalable infrastructure, CI/CD pipelines, and cost‑effective cloud strategies.</p>
+        </div>
+    </div>
+</section>
+
+<section id="calculator" class="container">
+    <h3>Project Cost Calculator</h3>
+    <div class="grid">
+        <div class="card">
+            <label for="projType">Project Type</label>
+            <select id="projType">
+                <option value="website">Website</option>
+                <option value="mobile">Mobile App</option>
+                <option value="ai">AI Solution</option>
+                <option value="fullstack">Full‑Stack Platform</option>
+            </select>
+
+            <label for="features">Number of Core Features</label>
+            <input type="range" id="features" min="1" max="20" value="5">
+            <div id="featuresVal">5</div>
+
+            <label for="hours">Estimated Development Hours</label>
+            <input type="range" id="hours" min="50" max="2000" step="10" value="200">
+            <div id="hoursVal">200 hrs</div>
+
+            <label for="urgency">Urgency</label>
+            <select id="urgency">
+                <option value="1">Standard (4–8 weeks)</option>
+                <option value="1.25">Expedited (2–4 weeks)</option>
+                <option value="1.5">Rush (1–2 weeks)</option>
+            </select>
+
+            <button class="btn" id="calcBtn" style="margin-top:1rem;">Calculate</button>
+
+            <h4 style="margin-top:1rem;">Estimated Cost: <span id="costDisplay">£0</span></h4>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="container">
+    <h3>Contact Us</h3>
+    <div class="grid">
+        <div class="card">
+            <form id="contactForm">
+                <label for="name">Name</label>
+                <input type="text" id="name" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" required></textarea>
+                <button type="submit" class="btn" style="margin-top:1rem;">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 EvanStudiosDev – Swansea, UK. All rights reserved.
+</footer>
+
+<!-- Modal for calculator (optional reuse) -->
+<div class="modal" id="calcModal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeCalc">&times;</button>
+        <h3>Quick Estimate</h3>
+        <p>Enter your project details and we’ll give you a rough figure.</p>
+        <!-- The same calculator UI is already on the page; we just reuse it inside modal for demonstration -->
+        <div id="modalCalcContainer"></div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const projType = document.getElementById('projType');
+    const features = document.getElementById('features');
+    const featuresVal = document.getElementById('featuresVal');
+    const hours = document.getElementById('hours');
+    const hoursVal = document.getElementById('hoursVal');
+    const urgency = document.getElementById('urgency');
+    const costDisplay = document.getElementById('costDisplay');
+    const calcBtn = document.getElementById('calcBtn');
+
+    // Update range display values
+    const updateDisplays = () => {
+        featuresVal.textContent = features.value;
+        hoursVal.textContent = `${hours.value} hrs`;
+    };
+    features.addEventListener('input', updateDisplays);
+    hours.addEventListener('input', updateDisplays);
+    updateDisplays();
+
+    // Simple pricing model
+    const baseRates = {
+        website: 50,
+        mobile: 70,
+        ai: 120,
+        fullstack: 90
+    };
+    const featureCost = 300; // per core feature
+
+    const calculate = () => {
+        const typeRate = baseRates[projType.value] || 50;
+        const hrs = parseInt(hours.value,10);
+        const feats = parseInt(features.value,10);
+        const urgencyMul = parseFloat(urgency.value);
+        const cost = Math.round(((typeRate * hrs) + (feats * featureCost)) * urgencyMul);
+        costDisplay.textContent = `£${cost.toLocaleString()}`;
+    };
+
+    calcBtn.addEventListener('click', calculate);
+
+    // Contact form handling (demo only)
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', e => {
+        e.preventDefault();
+        alert('Thank you, ' + document.getElementById('name').value + '! Your message has been received.');
+        contactForm.reset();
+    });
+
+    // Modal logic (optional)
+    const openCalcBtn = document.getElementById('openCalc');
+    const modal = document.getElementById('calcModal');
+    const closeCalcBtn = document.getElementById('closeCalc');
+    const modalContainer = document.getElementById('modalCalcContainer');
+
+    openCalcBtn.addEventListener('click', () => {
+        // Clone calculator card into modal
+        const calcCard = document.querySelector('#calculator .card').cloneNode(true);
+        // Remove previous listeners to avoid double binding
+        const newBtn = calcCard.querySelector('#calcBtn');
+        newBtn.addEventListener('click', () => {
+            // Reuse same calculation function (values are inside the cloned inputs)
+            const localProj = calcCard.querySelector('#projType');
+            const localFeat = calcCard.querySelector('#features');
+            const localHours = calcCard.querySelector('#hours');
+            const localUrg = calcCard.querySelector('#urgency');
+            const localCost = calcCard.querySelector('#costDisplay');
+
+            const typeRate = baseRates[localProj.value] || 50;
+            const hrs = parseInt(localHours.value,10);
+            const feats = parseInt(localFeat.value,10);
+            const urgencyMul = parseFloat(localUrg.value);
+            const cost = Math.round(((typeRate * hrs) + (feats
