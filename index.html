@@ -1,330 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>EvanStudiosDev – AI & Software Studio</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EvanStudiosDev | AI Systems, Automation &amp; Custom Software ? Swansea, UK</title>
 <style>
-:root {
-    --bg-dark: #0a0a0a;
-    --bg-darker: #050505;
-    --accent: #0ff;
-    --text-primary: #e0e0e0;
-    --text-muted: #a0a0a0;
-    --card-bg: #111;
-    --border-radius: .5rem;
-    --transition: .3s ease;
-    --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-}
-*,
-*::before,
-*::after { box-sizing: border-box; margin:0; padding:0; }
-html { scroll-behavior: smooth; }
-body {
-    background: var(--bg-dark);
-    color: var(--text-primary);
-    font-family: var(--font-main);
+  :root {
+    --bg: #050811;
+    --surface: #0b1120;
+    --surface-2: #111a2e;
+    --border: rgba(56, 189, 248, 0.22);
+    --cyan: #38bdf8;
+    --purple: #a855f7;
+    --emerald: #10b981;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(circle at 15% 10%, rgba(56,189,248,0.12), transparent 35%),
+                radial-gradient(circle at 85% 25%, rgba(168,85,247,0.10), transparent 40%),
+                var(--bg);
+    color: var(--text);
     line-height: 1.6;
-}
-a { color: var(--accent); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.container { max-width:1200px; margin:auto; padding:1rem; }
-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:1rem 0;
-}
-header h1 { font-size:1.8rem; color:var(--accent); }
-nav ul { list-style:none; display:flex; gap:1.5rem; }
-nav a { font-weight:500; }
-.hero {
-    min-height:80vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    background:linear-gradient(135deg, #001122, #001b33);
-}
-.hero h2 { font-size:2.5rem; margin-bottom:.5rem; }
-.hero p { font-size:1.2rem; margin-bottom:1.5rem; color:var(--text-muted); }
-.btn {
-    display:inline-block;
-    padding:.75rem 1.5rem;
-    background:var(--accent);
-    color:#000;
-    border:none;
-    border-radius:var(--border-radius);
-    cursor:pointer;
-    font-weight:600;
-    transition:var(--transition);
-}
-.btn:hover { opacity:.9; }
-section { padding:3rem 0; }
-section:nth-child(even) { background:var(--bg-darker); }
-h3 { font-size:2rem; margin-bottom:1rem; text-align:center; color:var(--accent); }
-.grid {
-    display:grid;
-    gap:1.5rem;
-    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
-}
-.card {
-    background:var(--card-bg);
-    padding:1.5rem;
-    border-radius:var(--border-radius);
-    box-shadow:0 2px 8px rgba(0,0,0,.4);
-}
-.card h4 { margin-bottom:.5rem; color:var(--accent); }
-.card p { color:var(--text-muted); font-size:.95rem; }
-footer {
-    text-align:center;
-    padding:2rem 0;
-    font-size:.9rem;
-    color:var(--text-muted);
-}
-input, select, textarea {
-    width:100%;
-    padding:.6rem;
-    margin-top:.4rem;
-    border:1px solid #333;
-    border-radius:var(--border-radius);
-    background:#111;
-    color:var(--text-primary);
-}
-input:focus, select:focus, textarea:focus {
-    outline:none;
-    border-color:var(--accent);
-}
-label { margin-top:.8rem; display:block; font-weight:500; }
-.modal {
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.8);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:1rem;
-}
-.modal.active { display:flex; }
-.modal-content {
-    background:var(--card-bg);
-    padding:2rem;
-    border-radius:var(--border-radius);
-    max-width:500px;
-    width:100%;
-    position:relative;
-}
-.modal-close {
-    position:absolute;
-    top:.5rem;
-    right:.5rem;
-    background:none;
-    border:none;
-    font-size:1.2rem;
-    color:var(--text-muted);
-    cursor:pointer;
-}
-@media (max-width:600px){
-    .hero h2 { font-size:2rem; }
-    .hero p { font-size:1rem; }
-}
+    overflow-x: hidden;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.25); }
+    50% { box-shadow: 0 0 42px rgba(56, 189, 248, 0.55); }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(5, 8, 17, 0.82);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 6%;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .brand { font-weight: 800; letter-spacing: 1.2px; color: var(--cyan); font-size: 1.05rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+
+  .hero {
+    max-width: 1120px; margin: 0 auto; padding: 90px 6% 65px; text-align: center;
+  }
+  .pill {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(56,189,248,0.08);
+    color: var(--cyan); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.8px;
+    margin-bottom: 20px; animation: floatSlow 4s ease-in-out infinite;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.15; font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 30%, #38bdf8 70%, #a855f7 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 18px;
+  }
+  .hero p { max-width: 680px; margin: 0 auto 30px; color: var(--muted); font-size: 1.08rem; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+    text-decoration: none; cursor: pointer; transition: 0.2s; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--cyan); color: #04101f; animation: pulseGlow 3.5s infinite; }
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  section { max-width: 1120px; margin: 0 auto; padding: 55px 6%; }
+  .sec-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; }
+  .sec-sub { color: var(--muted); margin-bottom: 28px; font-size: 0.96rem; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-5px); border-color: var(--cyan);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.14);
+  }
+  .card h3 { color: var(--cyan); margin-bottom: 8px; font-size: 1.12rem; }
+  .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+  .tag {
+    display: inline-block; font-size: 0.75rem; padding: 3px 9px; border-radius: 6px;
+    background: var(--surface-2); color: #cbd5e1; margin-right: 6px; border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+  .showcase-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; cursor: pointer; transition: 0.25s;
+  }
+  .showcase-card:hover { transform: translateY(-5px); border-color: var(--purple); box-shadow: 0 14px 32px rgba(168, 85, 247, 0.18); }
+  .showcase-card img { width: 100%; height: 210px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+  .placeholder-art { height: 210px; display: flex; align-items: center; justify-content: center; background: #091224; color: var(--cyan); font-weight: 700; }
+  .showcase-card .cap { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .showcase-card .cap span { font-weight: 600; font-size: 0.92rem; }
+  .showcase-card .cap small { color: var(--cyan); font-size: 0.78rem; }
+
+  .calc-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center;
+  }
+  @media(max-width: 780px) { .calc-box { grid-template-columns: 1fr; } }
+  .calc-controls label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 6px; }
+  select, input[type="range"] { width: 100%; padding: 10px; border-radius: 8px; background: var(--surface-2); color: #fff; border: 1px solid var(--border); }
+  .quote-panel {
+    background: #070d1a; border: 1px solid var(--cyan); border-radius: 12px; padding: 24px; text-align: center;
+  }
+  .quote-price { font-size: 2.5rem; font-weight: 800; color: var(--emerald); margin: 8px 0; }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2, 6, 15, 0.84); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--cyan); border-radius: 16px;
+    max-width: 680px; width: 100%; padding: 26px; position: relative;
+  }
+  .modal img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px; margin: 14px 0; background: #050811; }
+  .close-btn { position: absolute; top: 16px; right: 18px; background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  footer { text-align: center; padding: 40px 6%; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; margin-top: 40px; }
+  footer a { color: var(--cyan); text-decoration: none; }
 </style>
 </head>
 <body>
-<header class="container">
-    <h1>EvanStudiosDev</h1>
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#calculator">Calculator</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-</header>
 
-<section class="hero">
-    <h2>Future‑Ready AI & Software Solutions</h2>
-    <p>Crafting intelligent, scalable products from Swansea to the world.</p>
-    <button class="btn" id="openCalc">Estimate Your Project</button>
+<nav>
+  <div class="brand">? EVANSTUDIOSDEV</div>
+  <div class="nav-links">
+    <a href="#systems">Systems</a>
+    <a href="#showcase">Live Showcase</a>
+    <a href="#estimator">Project Estimator</a>
+    <a href="https://github.com" target="_blank">GitHub ?</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="pill">SWANSEA, UK // MULTI-LANGUAGE AI &amp; AUTOMATION STUDIO</div>
+  <h1>Engineering Autonomous AI Systems &amp; High-Speed Software.</h1>
+  <p>Built by Evan Jones. Combining Python (FastAPI &amp; AsyncIO), C# (.NET 8), and compiled Rust extensions into resilient automation tools, custom Discord platforms, and rapid prototypes.</p>
+  <div class="cta-row">
+    <a href="#showcase" class="btn btn-primary">Inspect Live Rig &amp; Renders</a>
+    <a href="#estimator" class="btn btn-ghost">Estimate a Build (?)</a>
+  </div>
+</div>
+
+<section id="systems">
+  <h2 class="sec-title">Core Engineering Stack</h2>
+  <p class="sec-sub">Click any system architecture card to inspect technical details.</p>
+  <div class="grid-3">
+    <div class="card reveal" onclick="openModal('Vesper Multi-Language AI Gateway', 'Orchestrates multi-model LLM routing (Cloud + Local Ollama), SQLite WAL memory with a compiled Rust PyO3 search ranker, and scoped API key security.', '')">
+      <h3>?? Vesper AI Orchestration</h3>
+      <p>Low-latency FastAPI gateway backed by SQLite WAL, native Rust PyO3 vector/keyword ranking, and multi-agent swarm consensus.</p>
+      <span class="tag">Python</span><span class="tag">Rust PyO3</span><span class="tag">FastAPI</span>
+    </div>
+    <div class="card reveal" onclick="openModal('Custom Discord Automation & Sentinel Bots', 'Full-stack Discord command centers featuring AES-256 encrypted vaults, automated morning briefings, live web radar, and real-time hardware telemetry.', '')">
+      <h3>?? Discord &amp; Workflow Bots</h3>
+      <p>Bespoke async bots with encrypted secret storage, scheduled UK briefings, live web patrol feeds, and instant telemetry embeds.</p>
+      <span class="tag">discord.py</span><span class="tag">AES-256</span><span class="tag">AsyncIO</span>
+    </div>
+    <div class="card reveal" onclick="openModal('Desktop Tooling & Rapid CAD Prototyping', 'Native Windows desktop consoles built in C# (.NET 8) paired with parametric 3D STL CAD generation and automated hardware blueprints.', '')">
+      <h3>??? C# Desktop &amp; CAD Lab</h3>
+      <p>Responsive .NET 8 Windows utilities, CLI diagnostics in Rust, and programmatic 3D-printable STL part generation.</p>
+      <span class="tag">C# .NET 8</span><span class="tag">Rust CLI</span><span class="tag">3D STL</span>
+    </div>
+  </div>
 </section>
 
-<section id="about" class="container">
-    <h3>About Us</h3>
-    <div class="grid">
-        <div class="card">
-            <h4>Our Vision</h4>
-            <p>Empower businesses with cutting‑edge AI, web, and mobile solutions that drive growth and innovation.</p>
-        </div>
-        <div class="card">
-            <h4>Our Team</h4>
-            <p>Seasoned developers, data scientists, and designers working together to turn ideas into reality.</p>
-        </div>
-        <div class="card">
-            <h4>Why Choose Us?</h4>
-            <p>Transparent pricing, rapid prototyping, and a commitment to ethical AI development.</p>
-        </div>
-    </div>
+<section id="showcase">
+  <h2 class="sec-title">Live Vesper HUD &amp; Stark Lab Renders</h2>
+  <p class="sec-sub">Real captures generated directly by Vesper on our Swansea development workstation.</p>
+  <div class="showcase-grid">
+    
+      <div class="showcase-card reveal" onclick="openModal('Vesper Live Virtual Browser & HUD', 'Captured directly from the live EvanStudiosDev & Vesper multi-language automation rig in Swansea, UK.', 'assets/hud_preview.png')">
+        <img src="assets/hud_preview.png" alt="Vesper Live Virtual Browser & HUD" loading="lazy" />
+        <div class="cap"><span>Vesper Live Virtual Browser & HUD</span><small>Click to inspect ?</small></div>
+      </div>
+      <div class="showcase-card reveal" onclick="openModal('Vesper Autonomous AI Butler Core', 'Captured directly from the live EvanStudiosDev & Vesper multi-language automation rig in Swansea, UK.', 'assets/vesper_ai.png')">
+        <img src="assets/vesper_ai.png" alt="Vesper Autonomous AI Butler Core" loading="lazy" />
+        <div class="cap"><span>Vesper Autonomous AI Butler Core</span><small>Click to inspect ?</small></div>
+      </div>
+      <div class="showcase-card reveal" onclick="openModal('Stark Lab 3D CAD Render (clone_trooper_helmet)', 'Captured directly from the live EvanStudiosDev & Vesper multi-language automation rig in Swansea, UK.', 'assets/clone_trooper_helmet_render.png')">
+        <img src="assets/clone_trooper_helmet_render.png" alt="Stark Lab 3D CAD Render (clone_trooper_helmet)" loading="lazy" />
+        <div class="cap"><span>Stark Lab 3D CAD Render (clone_trooper_helmet)</span><small>Click to inspect ?</small></div>
+      </div>
+  </div>
 </section>
 
-<section id="services" class="container">
-    <h3>Our Services</h3>
-    <div class="grid">
-        <div class="card">
-            <h4>AI & Machine Learning</h4>
-            <p>Custom models, predictive analytics, chat‑bots, and automation pipelines.</p>
-        </div>
-        <div class="card">
-            <h4>Web Development</h4>
-            <p>Responsive, performant, SEO‑friendly sites built with modern stacks.</p>
-        </div>
-        <div class="card">
-            <h4>Mobile Apps</h4>
-            <p>Native & cross‑platform apps with sleek UI/UX and backend integration.</p>
-        </div>
-        <div class="card">
-            <h4>Cloud & DevOps</h4>
-            <p>Scalable infrastructure, CI/CD pipelines, and cost‑effective cloud strategies.</p>
-        </div>
+<section id="estimator">
+  <h2 class="sec-title">Interactive Project Cost Estimator</h2>
+  <p class="sec-sub">Configure your build scope for an instant indicative quote in GBP (?).</p>
+  <div class="calc-box reveal">
+    <div class="calc-controls">
+      <label for="pkg">Solution Type</label>
+      <select id="pkg" onchange="calcQuote()">
+        <option value="95">Custom Discord Bot &amp; Automation (?95 base)</option>
+        <option value="140">Responsive Web App / Portfolio Site (?140 base)</option>
+        <option value="220">Full-Stack AI Workflow &amp; API Gateway (?220 base)</option>
+        <option value="180">C# (.NET 8) or Rust Desktop Utility (?180 base)</option>
+      </select>
+
+      <label for="feats">Extra Integrations &amp; Modules: <strong id="feat-val">1</strong></label>
+      <input id="feats" type="range" min="0" max="5" value="1" oninput="calcQuote()" />
+
+      <label for="speed">Delivery Priority</label>
+      <select id="speed" onchange="calcQuote()">
+        <option value="1">Standard Turnaround (1.0x)</option>
+        <option value="1.25">Express 48-Hour Sprint (1.25x)</option>
+      </select>
     </div>
-</section>
-
-<section id="calculator" class="container">
-    <h3>Project Cost Calculator</h3>
-    <div class="grid">
-        <div class="card">
-            <label for="projType">Project Type</label>
-            <select id="projType">
-                <option value="website">Website</option>
-                <option value="mobile">Mobile App</option>
-                <option value="ai">AI Solution</option>
-                <option value="fullstack">Full‑Stack Platform</option>
-            </select>
-
-            <label for="features">Number of Core Features</label>
-            <input type="range" id="features" min="1" max="20" value="5">
-            <div id="featuresVal">5</div>
-
-            <label for="hours">Estimated Development Hours</label>
-            <input type="range" id="hours" min="50" max="2000" step="10" value="200">
-            <div id="hoursVal">200 hrs</div>
-
-            <label for="urgency">Urgency</label>
-            <select id="urgency">
-                <option value="1">Standard (4–8 weeks)</option>
-                <option value="1.25">Expedited (2–4 weeks)</option>
-                <option value="1.5">Rush (1–2 weeks)</option>
-            </select>
-
-            <button class="btn" id="calcBtn" style="margin-top:1rem;">Calculate</button>
-
-            <h4 style="margin-top:1rem;">Estimated Cost: <span id="costDisplay">£0</span></h4>
-        </div>
+    <div class="quote-panel">
+      <div style="color:var(--muted);font-size:0.85rem;text-transform:uppercase;">Estimated Investment</div>
+      <div class="quote-price" id="total-gbp">?130</div>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Includes source code handover, deployment setup &amp; documentation.</p>
+      <a href="mailto:evanjones2408@gmail.com?subject=EvanStudiosDev%20Project%20Inquiry" class="btn btn-primary">Request Build Slot</a>
     </div>
-</section>
-
-<section id="contact" class="container">
-    <h3>Contact Us</h3>
-    <div class="grid">
-        <div class="card">
-            <form id="contactForm">
-                <label for="name">Name</label>
-                <input type="text" id="name" required>
-                <label for="email">Email</label>
-                <input type="email" id="email" required>
-                <label for="message">Message</label>
-                <textarea id="message" rows="4" required></textarea>
-                <button type="submit" class="btn" style="margin-top:1rem;">Send Message</button>
-            </form>
-        </div>
-    </div>
+  </div>
 </section>
 
 <footer>
-    © 2026 EvanStudiosDev – Swansea, UK. All rights reserved.
+  ? 2026 <strong>EvanStudiosDev</strong> (Evan Jones) ? Swansea, United Kingdom ?
+  <a href="mailto:evanjones2408@gmail.com">evanjones2408@gmail.com</a> ?
+  <a href="https://github.com" target="_blank">GitHub</a>
 </footer>
 
-<!-- Modal for calculator (optional reuse) -->
-<div class="modal" id="calcModal">
-    <div class="modal-content">
-        <button class="modal-close" id="closeCalc">&times;</button>
-        <h3>Quick Estimate</h3>
-        <p>Enter your project details and we’ll give you a rough figure.</p>
-        <!-- The same calculator UI is already on the page; we just reuse it inside modal for demonstration -->
-        <div id="modalCalcContainer"></div>
-    </div>
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">?</button>
+    <h3 id="m-title" style="color:var(--cyan);font-size:1.3rem;"></h3>
+    <img id="m-img" src="" alt="" style="display:none;" />
+    <p id="m-desc" style="color:var(--muted);margin-top:10px;font-size:0.95rem;"></p>
+  </div>
 </div>
 
 <script>
-(() => {
-    const projType = document.getElementById('projType');
-    const features = document.getElementById('features');
-    const featuresVal = document.getElementById('featuresVal');
-    const hours = document.getElementById('hours');
-    const hoursVal = document.getElementById('hoursVal');
-    const urgency = document.getElementById('urgency');
-    const costDisplay = document.getElementById('costDisplay');
-    const calcBtn = document.getElementById('calcBtn');
+  function calcQuote() {
+    const base = parseFloat(document.getElementById("pkg").value);
+    const feats = parseInt(document.getElementById("feats").value);
+    const mult = parseFloat(document.getElementById("speed").value);
+    document.getElementById("feat-val").textContent = feats;
+    const total = Math.round((base + feats * 35) * mult);
+    document.getElementById("total-gbp").textContent = "?" + total;
+  }
+  function openModal(title, desc, imgSrc) {
+    document.getElementById("m-title").textContent = title;
+    document.getElementById("m-desc").textContent = desc;
+    const img = document.getElementById("m-img");
+    if (imgSrc) { img.src = imgSrc; img.style.display = "block"; }
+    else { img.style.display = "none"; }
+    document.getElementById("modal-bg").classList.add("open");
+  }
+  function closeModal() { document.getElementById("modal-bg").classList.remove("open"); }
 
-    // Update range display values
-    const updateDisplays = () => {
-        featuresVal.textContent = features.value;
-        hoursVal.textContent = `${hours.value} hrs`;
-    };
-    features.addEventListener('input', updateDisplays);
-    hours.addEventListener('input', updateDisplays);
-    updateDisplays();
-
-    // Simple pricing model
-    const baseRates = {
-        website: 50,
-        mobile: 70,
-        ai: 120,
-        fullstack: 90
-    };
-    const featureCost = 300; // per core feature
-
-    const calculate = () => {
-        const typeRate = baseRates[projType.value] || 50;
-        const hrs = parseInt(hours.value,10);
-        const feats = parseInt(features.value,10);
-        const urgencyMul = parseFloat(urgency.value);
-        const cost = Math.round(((typeRate * hrs) + (feats * featureCost)) * urgencyMul);
-        costDisplay.textContent = `£${cost.toLocaleString()}`;
-    };
-
-    calcBtn.addEventListener('click', calculate);
-
-    // Contact form handling (demo only)
-    const contactForm = document.getElementById('contactForm');
-    contactForm.addEventListener('submit', e => {
-        e.preventDefault();
-        alert('Thank you, ' + document.getElementById('name').value + '! Your message has been received.');
-        contactForm.reset();
-    });
-
-    // Modal logic (optional)
-    const openCalcBtn = document.getElementById('openCalc');
-    const modal = document.getElementById('calcModal');
-    const closeCalcBtn = document.getElementById('closeCalc');
-    const modalContainer = document.getElementById('modalCalcContainer');
-
-    openCalcBtn.addEventListener('click', () => {
-        // Clone calculator card into modal
-        const calcCard = document.querySelector('#calculator .card').cloneNode(true);
-        // Remove previous listeners to avoid double binding
-        const newBtn = calcCard.querySelector('#calcBtn');
-        newBtn.addEventListener('click', () => {
-            // Reuse same calculation function (values are inside the cloned inputs)
-            const localProj = calcCard.querySelector('#projType');
-            const localFeat = calcCard.querySelector('#features');
-            const localHours = calcCard.querySelector('#hours');
-            const localUrg = calcCard.querySelector('#urgency');
-            const localCost = calcCard.querySelector('#costDisplay');
-
-            const typeRate = baseRates[localProj.value] || 50;
-            const hrs = parseInt(localHours.value,10);
-            const feats = parseInt(localFeat.value,10);
-            const urgencyMul = parseFloat(localUrg.value);
-            const cost = Math.round(((typeRate * hrs) + (feats
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+  calcQuote();
+</script>
+</body>
+</html>
