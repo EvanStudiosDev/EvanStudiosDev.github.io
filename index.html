@@ -207,6 +207,7 @@
     <div class="calc-controls">
       <label for="pkg">Solution Type</label>
       <select id="pkg" onchange="calcQuote()">
+        <option value="75">48-Hour Rapid Pilot Build (&pound;75 Starter Offer)</option>
         <option value="95">Custom Discord Bot &amp; Automation (&pound;95 base)</option>
         <option value="140">Responsive Web App / Portfolio Site (&pound;140 base)</option>
         <option value="220">Full-Stack AI Workflow &amp; API Gateway (&pound;220 base)</option>
@@ -226,7 +227,7 @@
       <div style="color:var(--muted);font-size:0.85rem;text-transform:uppercase;">Estimated Investment</div>
       <div class="quote-price" id="total-gbp">?130</div>
       <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Includes source code handover, deployment setup &amp; documentation.</p>
-      <a href="mailto:evanjones2408@gmail.com?subject=EvanStudiosDev%20Project%20Inquiry" class="btn btn-primary">Request Build Slot</a>
+      <button type="button" class="btn btn-primary" onclick="openLeadModal()">Request Build Slot &rarr;</button>
     </div>
   </div>
 </section>
@@ -270,6 +271,32 @@
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
   calcQuote();
+</script>
+
+<div class="modal-bg" id="lead-modal" onclick="if(event.target===this)closeLeadModal()">
+  <div class="modal">
+    <button class="close-btn" onclick="closeLeadModal()">&#10005;</button>
+    <h3 style="color:var(--cyan);font-size:1.3rem;margin-bottom:6px;">Reserve Your EvanStudiosDev Build Slot</h3>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">Swansea &amp; UK Remote ? Replies within 24 hours ? Selected Estimate: <strong id="lead-est-badge" style="color:var(--emerald);">&pound;110</strong></p>
+    <form action="https://formsubmit.co" method="POST" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="hidden" name="_subject" value="New EvanStudiosDev Client Inquiry!" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" id="lead-quote-field" name="estimated_quote" value="?110" />
+      <input type="text" name="name" required placeholder="Your Name / Business Name" style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;" />
+      <input type="email" name="email" required placeholder="Your Email Address" style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;" />
+      <textarea name="project_brief" rows="3" required placeholder="Briefly describe what you need automated or built..." style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;resize:vertical;"></textarea>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Send Inquiry to Evan Jones</button>
+    </form>
+  </div>
+</div>
+<script>
+  function openLeadModal() {
+    const q = document.getElementById("total-gbp").textContent;
+    document.getElementById("lead-est-badge").textContent = q;
+    document.getElementById("lead-quote-field").value = q;
+    document.getElementById("lead-modal").classList.add("open");
+  }
+  function closeLeadModal() { document.getElementById("lead-modal").classList.remove("open"); }
 </script>
 </body>
 </html>
