@@ -278,13 +278,13 @@
     <button class="close-btn" onclick="closeLeadModal()">&#10005;</button>
     <h3 style="color:var(--cyan);font-size:1.3rem;margin-bottom:6px;">Reserve Your EvanStudiosDev Build Slot</h3>
     <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">Swansea &amp; UK Remote &bull; Replies within 24 hours &bull; Selected Estimate: <strong id="lead-est-badge" style="color:var(--emerald);">&pound;110</strong></p>
-    <form action="https://formsubmit.co/evanjones2408@gmail.com" method="POST" style="display:flex;flex-direction:column;gap:10px;">
-      <input type="hidden" name="_subject" value="New EvanStudiosDev Client Inquiry!" />
-            <input type="hidden" id="lead-quote-field" name="estimated_quote" value="?110" />
-      <input type="text" name="name" required placeholder="Your Name / Business Name" style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;" />
-      <input type="email" name="email" required placeholder="Your Email Address" style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;" />
-      <textarea name="project_brief" rows="3" required placeholder="Briefly describe what you need automated or built..." style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;resize:vertical;"></textarea>
-      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Send Inquiry to Evan Jones</button>
+    <form id="lead-form" onsubmit="submitLeadForm(event)" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="hidden" id="lead-quote-field" name="estimated_quote" value="?75" />
+      <input type="text" id="lead-name" name="name" required placeholder="Your Name / Business Name" style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;" />
+      <input type="email" id="lead-email" name="email" required placeholder="Your Email Address" style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;" />
+      <textarea id="lead-brief" name="project_brief" rows="3" required placeholder="Briefly describe what you need automated or built..." style="padding:10px;border-radius:8px;background:#090f1d;border:1px solid var(--border);color:#fff;resize:vertical;"></textarea>
+      <div id="lead-status" style="font-size:0.85rem;color:var(--emerald);display:none;"></div>
+      <button type="submit" id="lead-submit-btn" class="btn btn-primary" style="width:100%;margin-top:4px;">Send Inquiry to Evan Jones</button>
     </form>
   </div>
 </div>
