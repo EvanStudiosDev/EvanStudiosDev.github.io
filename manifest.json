@@ -1,0 +1,16 @@
+{
+  "name": "EvanStudiosDev ? AI & Automation Studio",
+  "short_name": "EvanStudiosDev",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#060b16",
+  "theme_color": "#38bdf8",
+  "description": "Custom AI orchestration, Discord command centers, C# tools, and WCAG 2.2 civic tech in Swansea, UK.",
+  "icons": [
+    {
+      "src": "assets/vesper_ai.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

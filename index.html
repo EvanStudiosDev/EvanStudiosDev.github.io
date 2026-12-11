@@ -143,6 +143,12 @@
   <meta property="og:image" content="https://github.io" />
   <meta property="og:url" content="https://evanstudiosdev.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#38bdf8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"EvanStudiosDev","founder":"Evan Jones","address":{"@type":"PostalAddress","addressLocality":"Swansea","addressCountry":"GB"},"priceRange":"?75-?250","url":"https://github.io"}
+  </script>
 </head>
 <body>
 
@@ -305,5 +311,6 @@
   }
   function closeLeadModal() { document.getElementById("lead-modal").classList.remove("open"); }
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 </body>
 </html>
