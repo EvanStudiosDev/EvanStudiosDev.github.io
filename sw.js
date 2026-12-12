@@ -1,5 +1,5 @@
 const CACHE = 'evanstudios-v1';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/assets/vesper_ai.webp', '/assets/hud_preview.webp', '/assets/clone_trooper_helmet_render.webp'];
+const ASSETS = ['/', '/index.html', '/manifest.json', '/stark_wasm.wasm', '/assets/vesper_ai.webp', '/assets/hud_preview.webp', '/assets/clone_trooper_helmet_render.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;

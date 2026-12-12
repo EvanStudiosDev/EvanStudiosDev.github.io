@@ -244,6 +244,7 @@
       <div style="color:var(--muted);font-size:0.85rem;text-transform:uppercase;">Estimated Investment</div>
       <div class="quote-price" id="total-gbp">&pound;110</div>
       <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Includes source code handover, deployment setup &amp; documentation.</p>
+      <span class="trust-pill">&#9881;&#65039; Rust &rarr; WebAssembly (WASM) Powered</span>
       <button type="button" class="btn btn-primary" onclick="openLeadModal()">Request Build Slot &rarr;</button>
     </div>
   </div>
@@ -317,6 +318,12 @@
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 <script>
   function toggleHighContrast() { document.body.classList.toggle('high-contrast'); }
+</script>
+<script>
+  WebAssembly.instantiateStreaming(fetch('stark_wasm.wasm')).then(obj => {
+    window.starkWasm = obj.instance.exports;
+    console.log('[EvanStudiosDev] Rust->WASM Engine Active | Base Quote:', window.starkWasm.estimate_pilot_gbp(0,0,0));
+  }).catch(() => {});
 </script>
 </body>
 </html>
