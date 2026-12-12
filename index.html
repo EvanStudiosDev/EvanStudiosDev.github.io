@@ -343,5 +343,16 @@
     el.textContent = `Ratio: ${ratio.toFixed(2)}:1 ? ${pass ? 'PASS (WCAG 2.2 AA)' : 'FAIL (< 4.5:1 AA)'}`;
   }
 </script>
+<script>
+  function askVesperSite(topic) {
+    const replies = {
+      pilot: "Our <strong>&pound;75 48-Hour Rapid Pilot</strong> delivers a working, scoped automation tool, custom Discord bot, or website accessibility &amp; speed overhaul within 48 hours?fixed price, zero hidden fees, and full source code handover.",
+      wcag: "Every web deliverable is audited with automated headless Chromium checks and our compiled <strong>Rust &rarr; WebAssembly (WASM)</strong> contrast engine to verify full <strong>WCAG 2.2 Level AA</strong> compliance before handover.",
+      stack: "EvanStudiosDev builds in <strong>Python (FastAPI &amp; AsyncIO)</strong>, <strong>C# (.NET 8)</strong>, <strong>Rust &amp; WebAssembly</strong>, <strong>Java 25</strong>, and modern accessible <strong>HTML5/CSS3/TypeScript</strong>.",
+      ownership: "<strong>100% Yes.</strong> Upon completion and full payment, complete ownership of all custom source code, scripts, and deployment documentation transfers permanently to you, backed by a 7-day post-launch warranty."
+    };
+    document.getElementById('vesper-site-reply').innerHTML = "<strong>Vesper:</strong> " + (replies[topic] || replies.pilot);
+  }
+</script>
 </body>
 </html>
