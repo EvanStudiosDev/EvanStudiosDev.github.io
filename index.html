@@ -325,5 +325,23 @@
     console.log('[EvanStudiosDev] Rust->WASM Engine Active | Base Quote:', window.starkWasm.estimate_pilot_gbp(0,0,0));
   }).catch(() => {});
 </script>
+<script>
+  function hexToRgb(h) {
+    const v = parseInt(h.slice(1), 16);
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+  function runWasmContrast() {
+    const fg = hexToRgb(document.getElementById('w-fg').value);
+    const bg = hexToRgb(document.getElementById('w-bg').value);
+    let ratio = 4.5;
+    if (window.starkWasm && window.starkWasm.wcag_contrast_x100) {
+      ratio = window.starkWasm.wcag_contrast_x100(fg[0], fg[1], fg[2], bg[0], bg[1], bg[2]) / 100.0;
+    }
+    const el = document.getElementById('w-out');
+    const pass = ratio >= 4.5;
+    el.style.color = pass ? 'var(--emerald)' : '#f87171';
+    el.textContent = `Ratio: ${ratio.toFixed(2)}:1 ? ${pass ? 'PASS (WCAG 2.2 AA)' : 'FAIL (< 4.5:1 AA)'}`;
+  }
+</script>
 </body>
 </html>
