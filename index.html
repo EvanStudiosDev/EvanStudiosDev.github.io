@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
@@ -205,9 +205,133 @@
       const notes = document.getElementById('pilot-notes').value.trim();
       const subj = encodeURIComponent('48h Pilot Request (£75) — ' + biz);
       const body = encodeURIComponent('Business: ' + biz + '\nPilot Type: ' + type + '\nGoal:\n' + notes);
-      window.location.href = 'mailto:evan@evanstudiosdev.co.uk?subject=' + subj + '&body=' + body;
+      window.location.href = 'mailto:=' + subj + '&body=' + body;
     }
   </script>
+<div id="evan-5-upgrades" style="max-width:1040px;margin:36px auto 64px;padding:0 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f8fafc;">
+
+  <!-- Upgrade 1 & 3: Live Open-Source Proof & Interactive Scope Estimator -->
+  <section aria-labelledby="est-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;margin-bottom:28px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+      <h2 id="est-heading" style="margin:0;color:#38bdf8;font-size:1.35rem;">Interactive Scope &amp; Turnaround Estimator</h2>
+      <a href="https://github.com" target="_blank" rel="noopener" style="text-decoration:none;">
+        <img src="https://github.com" alt="wcag-guard WCAG 2.2 AA CI Status" style="height:22px;vertical-align:middle;" />
+      </a>
+    </div>
+    <p style="color:#cbd5e1;margin-top:0;">Select a tier to preview deliverables and pre-fill your Swansea pilot brief:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:16px;">
+      <button type="button" onclick="selectTier('48-Hour Automation or WCAG Pilot (£75)', '48 Hours', 'Targeted audit + working prototype deployed with full source code ownership.')" style="text-align:left;background:#071022;border:2px solid #38bdf8;border-radius:10px;padding:14px;color:#f8fafc;cursor:pointer;">
+        <strong style="color:#38bdf8;display:block;">48h Rapid Pilot — £75</strong>
+        <span style="font-size:0.86rem;color:#cbd5e1;">1 workflow bot or WCAG fix in 48h</span>
+      </button>
+      <button type="button" onclick="selectTier('WCAG 2.2 AA & Speed Overhaul (£195)', '4 Days', 'Full HTML/ARIA remediation, mobile speed tuning, and automated wcag-guard CI setup.')" style="text-align:left;background:#071022;border:1px solid #334155;border-radius:10px;padding:14px;color:#f8fafc;cursor:pointer;">
+        <strong style="color:#38bdf8;display:block;">WCAG 2.2 AA Overhaul — £195</strong>
+        <span style="font-size:0.86rem;color:#cbd5e1;">Complete clinic/café site upgrade</span>
+      </button>
+      <button type="button" onclick="selectTier('Custom AI Bot + Client Portal (£450)', '7–10 Days', 'Bespoke Python/FastAPI automation, isolated client dashboard, and UK GDPR audit log.')" style="text-align:left;background:#071022;border:1px solid #334155;border-radius:10px;padding:14px;color:#f8fafc;cursor:pointer;">
+        <strong style="color:#38bdf8;display:block;">AI Bot + Live Portal — £450</strong>
+        <span style="font-size:0.86rem;color:#cbd5e1;">End-to-end local operations stack</span>
+      </button>
+    </div>
+    <div id="tier-preview" style="background:#060b18;border:1px solid #1e3a5f;border-radius:8px;padding:12px 14px;font-size:0.92rem;color:#e2e8f0;">
+      <strong>Selected:</strong> 48-Hour Automation or WCAG Pilot (£75) &bull; <strong>Turnaround:</strong> 48 Hours &mdash; Targeted audit + working prototype deployed with full source code ownership.
+    </div>
+  </section>
+
+  <!-- Upgrade 2: Live WCAG 2.2 AA Self-Checker with One-Click Sample Loader -->
+  <section aria-labelledby="wcag-live-h" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;margin-bottom:28px;">
+    <h2 id="wcag-live-h" style="margin-top:0;color:#38bdf8;font-size:1.35rem;">Live WCAG 2.2 AA HTML Self-Checker</h2>
+    <p style="color:#cbd5e1;">Test any HTML snippet directly in your browser using the same ruleset as <a href="https://github.com" target="_blank" rel="noopener" style="color:#38bdf8;">EvanStudiosDev/wcag-guard</a>.</p>
+    <label for="evan-wcag-box" style="display:block;font-weight:600;margin-bottom:6px;">HTML Snippet</label>
+    <textarea id="evan-wcag-box" rows="4" style="width:100%;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px;font-family:ui-monospace,Consolas,monospace;" placeholder="<html><body><img src='hero.jpg'></body></html>"></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+      <button type="button" onclick="runEvanWcagCheck()" style="background:#38bdf8;color:#04101f;font-weight:800;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;">Run WCAG 2.2 AA Check</button>
+      <button type="button" onclick="loadBrokenSample()" style="background:#1e293b;color:#f8fafc;font-weight:600;border:1px solid #475569;border-radius:8px;padding:10px 14px;cursor:pointer;">Load Sample Failing HTML</button>
+    </div>
+    <div id="evan-wcag-out" role="status" aria-live="polite" style="margin-top:12px;background:#060b18;border:1px solid #1e3a5f;border-radius:8px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:0.88rem;">Ready to audit.</div>
+  </section>
+
+  <!-- Upgrade 5: Direct Pilot Intake + One-Click Copy Fallback -->
+  <section id="pilot-intake" aria-labelledby="intake-h" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;margin-bottom:28px;">
+    <h2 id="intake-h" style="margin-top:0;color:#38bdf8;font-size:1.35rem;">Start Your Swansea Pilot</h2>
+    <p style="color:#cbd5e1;">Send directly via your mail app or copy the formatted brief in one click (UK GDPR compliant; zero tracking cookies).</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+      <div>
+        <label for="evan-biz" style="display:block;font-weight:600;margin-bottom:4px;">Business Name</label>
+        <input id="evan-biz" type="text" placeholder="e.g. Mumbles Coffee / Swansea Clinic" style="width:100%;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px;" />
+      </div>
+      <div>
+        <label for="evan-tier" style="display:block;font-weight:600;margin-bottom:4px;">Selected Scope</label>
+        <input id="evan-tier" type="text" value="48-Hour Automation or WCAG Pilot (£75)" style="width:100%;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px;" />
+      </div>
+    </div>
+    <label for="evan-goal" style="display:block;font-weight:600;margin:12px 0 4px;">What would you like automated or fixed?</label>
+    <textarea id="evan-goal" rows="3" placeholder="Describe your site URL or repetitive admin task..." style="width:100%;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px;"></textarea>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+      <button type="button" onclick="dispatchPilotMail()" style="background:#38bdf8;color:#04101f;font-weight:800;border:none;border-radius:8px;padding:11px 18px;cursor:pointer;">Open Email Client (evan@evanstudiosdev.co.uk)</button>
+      <button type="button" onclick="copyPilotBrief()" style="background:#1e293b;color:#f8fafc;font-weight:700;border:1px solid #64748b;border-radius:8px;padding:11px 18px;cursor:pointer;">Copy Brief to Clipboard</button>
+    </div>
+    <p id="copy-status" style="color:#34d399;font-size:0.88rem;margin:8px 0 0;"></p>
+  </section>
+
+  <!-- Upgrade 4: UK GDPR & Ownership FAQ Accordion -->
+  <section aria-labelledby="faq-h" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;">
+    <h2 id="faq-h" style="margin-top:0;color:#38bdf8;font-size:1.35rem;">Swansea Client FAQ &amp; UK GDPR Guarantees</h2>
+    <details style="border-bottom:1px solid #1e3a5f;padding:10px 0;">
+      <summary style="cursor:pointer;font-weight:700;color:#f8fafc;">Do we own 100% of the code and website files?</summary>
+      <p style="color:#cbd5e1;margin:8px 0 0;">Yes. Every website, Python/Rust script, and C# utility is handed over with full source code and zero vendor lock-in.</p>
+    </details>
+    <details style="border-bottom:1px solid #1e3a5f;padding:10px 0;">
+      <summary style="cursor:pointer;font-weight:700;color:#f8fafc;">How are UK GDPR and PECR compliance handled?</summary>
+      <p style="color:#cbd5e1;margin:8px 0 0;">All client portals and bots enforce data minimisation, explicit opt-outs, and isolated SQLite tenant storage with zero third-party ad trackers.</p>
+    </details>
+    <details style="padding:10px 0 0;">
+      <summary style="cursor:pointer;font-weight:700;color:#f8fafc;">Are there mandatory monthly cloud hosting fees?</summary>
+      <p style="color:#cbd5e1;margin:8px 0 0;">No. Static sites deploy on zero-cost infrastructure and local automation runs directly on your existing office PC or low-power node.</p>
+    </details>
+  </section>
+</div>
+
+<script>
+  function selectTier(name, eta, desc) {
+    document.getElementById('evan-tier').value = name;
+    document.getElementById('tier-preview').innerHTML = '<strong>Selected:</strong> ' + name + ' &bull; <strong>Turnaround:</strong> ' + eta + ' &mdash; ' + desc;
+  }
+  function loadBrokenSample() {
+    document.getElementById('evan-wcag-box').value = '<html>\n<body>\n  <h1>Welcome to Swansea Clinic</h1>\n  <img src="banner.jpg">\n</body>\n</html>';
+    runEvanWcagCheck();
+  }
+  function runEvanWcagCheck() {
+    const h = document.getElementById('evan-wcag-box').value || '';
+    const issues = [];
+    if (!/<html[^>]+lang=/i.test(h)) issues.push('[WCAG 3.1.1] Missing lang attribute on <html>');
+    if (!/<meta[^>]+name=["\']viewport["\']/i.test(h)) issues.push('[WCAG 1.4.10] Missing responsive viewport meta tag');
+    if (!/<title>[^<]+<\/title>/i.test(h)) issues.push('[WCAG 2.4.2] Missing non-empty <title> element');
+    (h.match(/<img\b[^>]*>/gi) || []).forEach(t => {
+      if (!/\balt=/i.test(t)) issues.push('[WCAG 1.1.1] Image missing alt attribute: ' + t.slice(0, 48));
+    });
+    const score = Math.max(0, 100 - issues.length * 15);
+    const out = document.getElementById('evan-wcag-out');
+    out.innerHTML = issues.length
+      ? '<span style="color:#fbbf24;font-weight:700;">SCORE: ' + score + '/100 (' + issues.length + ' issue(s))</span><br>' + issues.join('<br>')
+      : '<span style="color:#34d399;font-weight:700;">PASS (100/100)</span> — Compliant with WCAG 2.2 AA structural checks.';
+  }
+  function buildBriefText() {
+    const biz = document.getElementById('evan-biz').value.trim() || 'Not specified';
+    const tier = document.getElementById('evan-tier').value.trim();
+    const goal = document.getElementById('evan-goal').value.trim() || 'General enquiry';
+    return 'Business: ' + biz + '\nScope: ' + tier + '\nGoal:\n' + goal;
+  }
+  function dispatchPilotMail() {
+    const biz = document.getElementById('evan-biz').value.trim() || 'Swansea Enquiry';
+    window.location.href = 'mailto:=' + encodeURIComponent('Pilot Enquiry — ' + biz) + '&body=' + encodeURIComponent(buildBriefText());
+  }
+  function copyPilotBrief() {
+    navigator.clipboard.writeText('To: evan@evanstudiosdev.co.uk\n' + buildBriefText()).then(() => {
+      document.getElementById('copy-status').textContent = 'Copied enquiry brief + evan@evanstudiosdev.co.uk to clipboard!';
+    });
+  }
+</script>
 </body>
 </html>
 
