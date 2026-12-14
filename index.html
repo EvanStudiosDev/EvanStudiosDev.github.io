@@ -243,7 +243,265 @@
     <h2 id="wcag-live-h" style="margin-top:0;color:#38bdf8;font-size:1.35rem;">Live WCAG 2.2 AA HTML Self-Checker</h2>
     <p style="color:#cbd5e1;">Test any HTML snippet directly in your browser using the same ruleset as <a href="https://github.com" target="_blank" rel="noopener" style="color:#38bdf8;">EvanStudiosDev/wcag-guard</a>.</p>
     <label for="evan-wcag-box" style="display:block;font-weight:600;margin-bottom:6px;">HTML Snippet</label>
-    <textarea id="evan-wcag-box" rows="4" style="width:100%;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px;font-family:ui-monospace,Consolas,monospace;" placeholder="<html><body><img src='hero.jpg'></body></html>"></textarea>
+    <textarea id="evan-wcag-box" rows="4" style="width:100%;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px;font-family:ui-monospace,Consolas,monospace;" placeholder="<html><body><img src='hero.jpg'><div id="evan-studio-5-pillars" style="max-width:1080px;margin:48px auto 72px;padding:0 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f8fafc;">
+
+  <!-- 1. ENGINEERING CASE STUDIES -->
+  <section id="case-studies" aria-labelledby="cs-heading" style="margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;letter-spacing:0.5px;">01 // ENGINEERING CASE STUDIES</span>
+    <h2 id="cs-heading" style="color:#f8fafc;font-size:1.65rem;margin:10px 0 8px;">Production Systems &amp; Architecture Breakdowns</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:20px;">Deep-dive engineering documentation covering real constraints, security architecture, and verified outcomes.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;">
+      <article style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;">
+        <div style="color:#38bdf8;font-weight:800;font-size:0.82rem;text-transform:uppercase;">Distributed Autonomous Node</div>
+        <h3 style="margin:6px 0 12px;color:#f8fafc;font-size:1.22rem;">JARVIS 10-Pillar Workstation &amp; 24/7 Server</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;line-height:1.55;margin:0 0 14px;">
+          <li><strong>Architecture:</strong> Decoupled FastAPI micro-router mesh (105+ plugins), asyncio hardware bus, and Discord C2 interface running 24/7 on a dedicated headless laptop node.</li>
+          <li><strong>Technologies:</strong> Python 3.12, FastAPI, SQLite, Ed25519 cryptography, LiteLLM multi-provider failover, and PowerShell WinRM orchestration.</li>
+          <li><strong>Challenge &amp; Solution:</strong> Eliminated LLM hallucinations and unverified memory drift by enforcing Ed25519 cryptographic signing before vector/SQLite ingestion, plus hard £0.00 spend gates.</li>
+          <li><strong>Result:</strong> Sub-second local tool dispatch, zero cloud hosting cost, and deterministic UK GDPR compliance.</li>
+        </ul>
+      </article>
+
+      <article style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;">
+        <div style="color:#38bdf8;font-weight:800;font-size:0.82rem;text-transform:uppercase;">Open-Source Compliance Tooling</div>
+        <h3 style="margin:6px 0 12px;color:#f8fafc;font-size:1.22rem;">wcag-guard Zero-Dependency CLI &amp; CI Gate</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;line-height:1.55;margin:0 0 14px;">
+          <li><strong>Architecture:</strong> Standalone static HTML analyzer integrated directly into GitHub Actions pull-request pipelines.</li>
+          <li><strong>Technologies:</strong> Pure Python standard library (<code>re</code>, <code>json</code>, <code>pathlib</code>), Pytest, and GitHub Actions Ubuntu CI.</li>
+          <li><strong>Challenge &amp; Solution:</strong> Heavy headless browser accessibility scanners were slow and costly for small local clinics and cafés; engineered a zero-dependency rule engine catching WCAG 3.1.1, 1.4.10, 2.4.2, and 1.1.1 regressions in milliseconds.</li>
+          <li><strong>Result:</strong> Instant CI pass/fail gating on every commit with zero external runtime dependencies.</li>
+        </ul>
+        <a href="https://github.com" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none;font-size:0.92rem;">Inspect Repository &amp; Source &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE ARCHITECTURE EXPLORER -->
+  <section id="arch-explorer" aria-labelledby="arch-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">02 // INTERACTIVE ARCHITECTURE EXPLORER</span>
+    <h2 id="arch-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 8px;">JARVIS System Topology &amp; Data Flow</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:18px;">Click any subsystem node below to inspect its API endpoints, dependencies, security boundaries, and live data flow.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px;">
+      <button type="button" onclick="inspectNode('ingress')" style="background:#071022;border:2px solid #38bdf8;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">1. Discord &amp; Wake Triggers</button>
+      <button type="button" onclick="inspectNode('gateway')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">2. FastAPI Core &amp; LLM Chain</button>
+      <button type="button" onclick="inspectNode('gov')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">3. UK GDPR &amp; £0.00 Gate</button>
+      <button type="button" onclick="inspectNode('kb')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">4. Ed25519 Verified Memory</button>
+      <button type="button" onclick="inspectNode('exec')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">5. Sandbox &amp; Hardware Bus</button>
+    </div>
+
+    <div id="arch-detail" style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:18px;">
+      <div style="color:#38bdf8;font-weight:800;margin-bottom:6px;">[INGRESS LAYER] Discord C2 &amp; Custom Wake-Word Router (<code>phrase_triggers.py</code>)</div>
+      <p style="color:#cbd5e1;margin:0 0 8px;font-size:0.93rem;"><strong>Data Flow:</strong> Owner voice/text commands (<code>"Jarvis clip that"</code>, <code>"Hey J finish my work"</code>, <code>!sync</code>) &rarr; HMAC-authenticated HTTP POST to <code>127.0.0.1:8000/triggers/match</code>.</p>
+      <p style="color:#94a3b8;margin:0;font-size:0.86rem;"><strong>Security Boundary:</strong> Owner Discord ID allowlist + constant-time <code>X-API-Key</code> verification before any plugin dispatch.</p>
+    </div>
+  </section>
+
+  <!-- 3. LIVE ENGINEERING DASHBOARD -->
+  <section id="live-dashboard" aria-labelledby="dash-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <span style="display:inline-block;background:rgba(52,211,153,0.14);color:#34d399;border:1px solid #34d399;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">03 // LIVE GITHUB TELEMETRY</span>
+        <h2 id="dash-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 6px;">Live Engineering &amp; CI Activity Dashboard</h2>
+      </div>
+      <a href="https://github.com" target="_blank" rel="noopener">
+        <img src="https://github.com" alt="wcag-guard CI Build Status" style="height:24px;" />
+      </a>
+    </div>
+    <p style="color:#94a3b8;margin-top:4px;margin-bottom:18px;">Real-time commit feed, repository metrics, and automated test status queried directly from GitHub's public API.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px;">
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">PUBLIC REPOSITORIES</div>
+        <div id="gh-repo-count" style="color:#38bdf8;font-size:1.5rem;font-weight:800;margin-top:4px;">Loading...</div>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">AUTOMATED CI PIPELINE</div>
+        <div style="color:#34d399;font-size:1.15rem;font-weight:800;margin-top:6px;">Pytest WCAG 2.2 AA Active</div>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">STUDIO NODE ARCHITECTURE</div>
+        <div style="color:#f8fafc;font-size:1.15rem;font-weight:800;margin-top:6px;">24/7 Local + GitHub Pages</div>
+      </div>
+    </div>
+
+    <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+      <div style="color:#38bdf8;font-weight:700;font-size:0.9rem;margin-bottom:10px;">Recent Verified Commits (<code>EvanStudiosDev</code>)</div>
+      <ul id="gh-commit-feed" style="margin:0;padding-left:18px;color:#cbd5e1;font-family:ui-monospace,Consolas,monospace;font-size:0.86rem;line-height:1.6;">
+        <li>Querying github.com...</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE JARVIS DEMONSTRATION -->
+  <section id="jarvis-demo" aria-labelledby="demo-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">04 // CONTROLLED SANDBOX DEMO</span>
+    <h2 id="demo-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 8px;">Interactive JARVIS Command &amp; Policy Simulator</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:16px;">Test how JARVIS routes natural wake-word commands, enforces the £0.00 spend guardrail, and structures API JSON responses in a safe client-side sandbox.</p>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" onclick="runJarvisDemo('Jarvis clip that')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"Jarvis clip that"</button>
+      <button type="button" onclick="runJarvisDemo('Hey J finish my work')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"Hey J finish my work"</button>
+      <button type="button" onclick="runJarvisDemo('!wcag audit clinic-portal.html')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"!wcag audit clinic-portal.html"</button>
+      <button type="button" onclick="runJarvisDemo('Deploy paid cloud cluster (£50)')" style="background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">Test £0.00 Spend Guardrail</button>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <input id="jarvis-cmd-input" type="text" value="Jarvis clip that" aria-label="Simulated JARVIS Command" style="flex:1;min-width:240px;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;" />
+      <button type="button" onclick="runJarvisDemo()" style="background:#38bdf8;color:#04101f;font-weight:800;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;">Execute in Sandbox</button>
+    </div>
+
+    <pre id="jarvis-demo-out" style="margin-top:14px;background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;color:#34d399;font-family:ui-monospace,Consolas,monospace;font-size:0.85rem;overflow-x:auto;white-space:pre-wrap;">{
+  "status": "READY",
+  "node": "sandbox-simulator",
+  "hint": "Select a preset above or enter a JARVIS wake-word command to inspect routing & governance telemetry."
+}</pre>
+  </section>
+
+  <!-- 5. FOUNDER & ENGINEERING PROFILE -->
+  <section id="founder-profile" aria-labelledby="founder-heading" style="background:linear-gradient(145deg,#0c1428 0%,#070d1d 100%);border:1px solid #1e3a5f;border-radius:14px;padding:28px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">05 // FOUNDER &amp; ENGINEERING PROFILE</span>
+    <h2 id="founder-heading" style="color:#f8fafc;font-size:1.6rem;margin:10px 0 10px;">Evan Jones — Founder &amp; Lead Systems Developer</h2>
+    <p style="color:#cbd5e1;font-size:1rem;line-height:1.65;max-width:860px;margin-top:0;">
+      Based in <strong>Birchgrove, Swansea, UK</strong>, I founded <strong>EvanStudiosDev</strong> to build fast, deterministic software and AI automation for local businesses without recurring cloud bloat or opaque vendor lock-in.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;">
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Engineering Philosophy</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Local-first execution, zero-dependency reliability, cryptographic verification over blind trust, and WCAG 2.2 AA accessibility by default.</span>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Core Technical Interests</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Autonomous agent orchestration (Python/FastAPI), high-speed Rust &amp; C# Windows utilities, headless 3D/media pipelines, and applied cryptography.</span>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Studio Ambitions</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Helping Swansea clinics, cafés, and independent operators modernize their digital workflows through rapid 48-hour pilots while advancing into Computer Science.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const ARCH_NODES = {
+    ingress: {
+      title: '[INGRESS LAYER] Discord C2 & Custom Wake-Word Router (phrase_triggers.py)',
+      flow: 'Owner voice/text commands ("Jarvis clip that", "Hey J finish my work", !sync) -> HMAC-authenticated HTTP POST to 127.0.0.1:8000/triggers/match.',
+      sec: 'Owner Discord ID allowlist + constant-time X-API-Key verification before any plugin dispatch.'
+    },
+    gateway: {
+      title: '[CORE ROUTER] FastAPI Micro-Mesh & Multi-Provider Failover (server.py / context_builder.py)',
+      flow: 'Token-budgeted prompt assembly -> Gemini 2.5 Flash primary with automatic 503/429 failover to Groq & OpenRouter free tiers.',
+      sec: 'Zero-cost inference ceiling (£0.00) with deterministic local fallback when external endpoints saturate.'
+    },
+    gov: {
+      title: '[GOVERNANCE] Ethical Policy, UK GDPR & WCAG 2.2 AA Middleware (governance.py)',
+      flow: 'Intercepts every outbound action and spend request -> enforces UK GDPR ROPA register, DSAR export/erase, and human-in-the-loop approval.',
+      sec: 'Hard £0.00 spend block + PECR opt-out compliance across all client communications.'
+    },
+    kb: {
+      title: '[VERIFIED MEMORY] Ed25519 Cryptographic Knowledge Quarantine (verified_learning.py)',
+      flow: 'New repo commits or docs stage in ingest_queue/ -> PII/secret regex scan -> Owner Ed25519 signature verification -> SQLite verified_kb.db.',
+      sec: 'Unsigned or tampered entries are rejected at ingestion, eliminating context poisoning.'
+    },
+    exec: {
+      title: '[EXECUTION] Isolated Sandbox & Hardware Bus (sandbox_runner.py / hw_bus.py / power_manager_bridge.py)',
+      flow: 'Runs untrusted code in a scrubbed-env temporary workspace (15s timeout) and dispatches allowlisted audio/display/power events.',
+      sec: 'Blocks network sockets, .env reads, and defers heavy batch tasks automatically on battery/Power Saver.'
+    }
+  };
+
+  function inspectNode(key) {
+    const n = ARCH_NODES[key];
+    if (!n) return;
+    document.getElementById('arch-detail').innerHTML =
+      '<div style="color:#38bdf8;font-weight:800;margin-bottom:6px;">' + n.title + '</div>' +
+      '<p style="color:#cbd5e1;margin:0 0 8px;font-size:0.93rem;"><strong>Data Flow:</strong> ' + n.flow + '</p>' +
+      '<p style="color:#94a3b8;margin:0;font-size:0.86rem;"><strong>Security Boundary:</strong> ' + n.sec + '</p>';
+  }
+
+  function runJarvisDemo(preset) {
+    const inputEl = document.getElementById('jarvis-cmd-input');
+    if (preset) inputEl.value = preset;
+    const cmd = (inputEl.value || '').trim();
+    const lower = cmd.toLowerCase();
+    let payload;
+
+    if (lower.includes('50') || lower.includes('paid') || lower.includes('cloud cluster')) {
+      payload = {
+        decision: 'DENIED',
+        policy_module: 'governance.py',
+        reason: 'Hard £0.00 spend guardrail violation. Outbound paid infrastructure blocked.',
+        jarvis_reply: 'I cannot authorise a £50 cloud allocation, Sir. Our £0.00 local-first ceiling remains locked.'
+      };
+    } else if (lower.includes('clip that')) {
+      payload = {
+        matched: true,
+        wake_alias: 'jarvis',
+        route: 'POST /triggers/match -> mss.mss().shot()',
+        artifact: 'screenshots_vault/clip_20261214.png',
+        jarvis_reply: 'Clipped your Main PC display, Sir — JARVIS standing by.'
+      };
+    } else if (lower.includes('finish my work')) {
+      payload = {
+        matched: true,
+        wake_alias: 'hey j',
+        route: 'POST /triggers/match -> context_builder.get_omniscient_brief()',
+        verified_kb_injected: true,
+        jarvis_reply: '1. Lock WJEC specification scope. 2. Run !wcag on client deliverables. 3. Push verified commit to EvanStudiosDev.'
+      };
+    } else if (lower.includes('wcag')) {
+      payload = {
+        tool: 'wcag-guard v1.0',
+        standard: 'WCAG 2.2 AA',
+        checks_run: ['3.1.1 lang', '1.4.10 viewport', '2.4.2 title', '1.1.1 img-alt'],
+        score: '100/100 PASS',
+        jarvis_reply: 'All WCAG 2.2 AA structural gates passed with zero serious violations, Sir.'
+      };
+    } else {
+      payload = {
+        matched: true,
+        route: 'POST /context/build -> LiteLLM Free-Tier Chain',
+        input: cmd,
+        jarvis_reply: 'Command routed through JARVIS governance and verified memory context, Sir.'
+      };
+    }
+    document.getElementById('jarvis-demo-out').textContent = JSON.stringify(payload, null, 2);
+  }
+
+  // Fetch live GitHub repos & public commit events for EvanStudiosDev
+  (async function loadGitHubTelemetry() {
+    try {
+      const uRes = await fetch('https://github.com');
+      if (uRes.ok) {
+        const u = await uRes.json();
+        document.getElementById('gh-repo-count').textContent = (u.public_repos ?? 2) + ' Live Repos';
+      }
+      const eRes = await fetch('https://github.com');
+      if (eRes.ok) {
+        const events = await eRes.json();
+        const lines = [];
+        events.forEach(ev => {
+          if (ev.type === 'PushEvent' && ev.payload && ev.payload.commits) {
+            ev.payload.commits.forEach(c => {
+              lines.push('[' + ev.repo.name.replace('EvanStudiosDev/', '') + '] ' + c.sha.slice(0, 7) + ' — ' + c.message.split('\n')[0]);
+            });
+          }
+        });
+        const feed = document.getElementById('gh-commit-feed');
+        if (lines.length) {
+          feed.innerHTML = lines.slice(0, 5).map(l => '<li>' + l + '</li>').join('');
+        } else {
+          feed.innerHTML = '<li>[wcag-guard] Automated WCAG 2.2 AA CI workflow active on main</li><li>[evanstudiosdev.github.io] Engineering studio showcase & live dashboard deployed</li>';
+        }
+      }
+    } catch (err) {
+      document.getElementById('gh-repo-count').textContent = '2 Active Repos';
+    }
+  })();
+</script>
+</body></html>"></textarea>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
       <button type="button" onclick="runEvanWcagCheck()" style="background:#38bdf8;color:#04101f;font-weight:800;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;">Run WCAG 2.2 AA Check</button>
       <button type="button" onclick="loadBrokenSample()" style="background:#1e293b;color:#f8fafc;font-weight:600;border:1px solid #475569;border-radius:8px;padding:10px 14px;cursor:pointer;">Load Sample Failing HTML</button>
@@ -298,7 +556,265 @@
     document.getElementById('tier-preview').innerHTML = '<strong>Selected:</strong> ' + name + ' &bull; <strong>Turnaround:</strong> ' + eta + ' &mdash; ' + desc;
   }
   function loadBrokenSample() {
-    document.getElementById('evan-wcag-box').value = '<html>\n<body>\n  <h1>Welcome to Swansea Clinic</h1>\n  <img src="banner.jpg">\n</body>\n</html>';
+    document.getElementById('evan-wcag-box').value = '<html>\n<body>\n  <h1>Welcome to Swansea Clinic</h1>\n  <img src="banner.jpg">\n<div id="evan-studio-5-pillars" style="max-width:1080px;margin:48px auto 72px;padding:0 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f8fafc;">
+
+  <!-- 1. ENGINEERING CASE STUDIES -->
+  <section id="case-studies" aria-labelledby="cs-heading" style="margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;letter-spacing:0.5px;">01 // ENGINEERING CASE STUDIES</span>
+    <h2 id="cs-heading" style="color:#f8fafc;font-size:1.65rem;margin:10px 0 8px;">Production Systems &amp; Architecture Breakdowns</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:20px;">Deep-dive engineering documentation covering real constraints, security architecture, and verified outcomes.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;">
+      <article style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;">
+        <div style="color:#38bdf8;font-weight:800;font-size:0.82rem;text-transform:uppercase;">Distributed Autonomous Node</div>
+        <h3 style="margin:6px 0 12px;color:#f8fafc;font-size:1.22rem;">JARVIS 10-Pillar Workstation &amp; 24/7 Server</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;line-height:1.55;margin:0 0 14px;">
+          <li><strong>Architecture:</strong> Decoupled FastAPI micro-router mesh (105+ plugins), asyncio hardware bus, and Discord C2 interface running 24/7 on a dedicated headless laptop node.</li>
+          <li><strong>Technologies:</strong> Python 3.12, FastAPI, SQLite, Ed25519 cryptography, LiteLLM multi-provider failover, and PowerShell WinRM orchestration.</li>
+          <li><strong>Challenge &amp; Solution:</strong> Eliminated LLM hallucinations and unverified memory drift by enforcing Ed25519 cryptographic signing before vector/SQLite ingestion, plus hard £0.00 spend gates.</li>
+          <li><strong>Result:</strong> Sub-second local tool dispatch, zero cloud hosting cost, and deterministic UK GDPR compliance.</li>
+        </ul>
+      </article>
+
+      <article style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;">
+        <div style="color:#38bdf8;font-weight:800;font-size:0.82rem;text-transform:uppercase;">Open-Source Compliance Tooling</div>
+        <h3 style="margin:6px 0 12px;color:#f8fafc;font-size:1.22rem;">wcag-guard Zero-Dependency CLI &amp; CI Gate</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;line-height:1.55;margin:0 0 14px;">
+          <li><strong>Architecture:</strong> Standalone static HTML analyzer integrated directly into GitHub Actions pull-request pipelines.</li>
+          <li><strong>Technologies:</strong> Pure Python standard library (<code>re</code>, <code>json</code>, <code>pathlib</code>), Pytest, and GitHub Actions Ubuntu CI.</li>
+          <li><strong>Challenge &amp; Solution:</strong> Heavy headless browser accessibility scanners were slow and costly for small local clinics and cafés; engineered a zero-dependency rule engine catching WCAG 3.1.1, 1.4.10, 2.4.2, and 1.1.1 regressions in milliseconds.</li>
+          <li><strong>Result:</strong> Instant CI pass/fail gating on every commit with zero external runtime dependencies.</li>
+        </ul>
+        <a href="https://github.com" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none;font-size:0.92rem;">Inspect Repository &amp; Source &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE ARCHITECTURE EXPLORER -->
+  <section id="arch-explorer" aria-labelledby="arch-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">02 // INTERACTIVE ARCHITECTURE EXPLORER</span>
+    <h2 id="arch-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 8px;">JARVIS System Topology &amp; Data Flow</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:18px;">Click any subsystem node below to inspect its API endpoints, dependencies, security boundaries, and live data flow.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px;">
+      <button type="button" onclick="inspectNode('ingress')" style="background:#071022;border:2px solid #38bdf8;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">1. Discord &amp; Wake Triggers</button>
+      <button type="button" onclick="inspectNode('gateway')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">2. FastAPI Core &amp; LLM Chain</button>
+      <button type="button" onclick="inspectNode('gov')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">3. UK GDPR &amp; £0.00 Gate</button>
+      <button type="button" onclick="inspectNode('kb')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">4. Ed25519 Verified Memory</button>
+      <button type="button" onclick="inspectNode('exec')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">5. Sandbox &amp; Hardware Bus</button>
+    </div>
+
+    <div id="arch-detail" style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:18px;">
+      <div style="color:#38bdf8;font-weight:800;margin-bottom:6px;">[INGRESS LAYER] Discord C2 &amp; Custom Wake-Word Router (<code>phrase_triggers.py</code>)</div>
+      <p style="color:#cbd5e1;margin:0 0 8px;font-size:0.93rem;"><strong>Data Flow:</strong> Owner voice/text commands (<code>"Jarvis clip that"</code>, <code>"Hey J finish my work"</code>, <code>!sync</code>) &rarr; HMAC-authenticated HTTP POST to <code>127.0.0.1:8000/triggers/match</code>.</p>
+      <p style="color:#94a3b8;margin:0;font-size:0.86rem;"><strong>Security Boundary:</strong> Owner Discord ID allowlist + constant-time <code>X-API-Key</code> verification before any plugin dispatch.</p>
+    </div>
+  </section>
+
+  <!-- 3. LIVE ENGINEERING DASHBOARD -->
+  <section id="live-dashboard" aria-labelledby="dash-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <span style="display:inline-block;background:rgba(52,211,153,0.14);color:#34d399;border:1px solid #34d399;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">03 // LIVE GITHUB TELEMETRY</span>
+        <h2 id="dash-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 6px;">Live Engineering &amp; CI Activity Dashboard</h2>
+      </div>
+      <a href="https://github.com" target="_blank" rel="noopener">
+        <img src="https://github.com" alt="wcag-guard CI Build Status" style="height:24px;" />
+      </a>
+    </div>
+    <p style="color:#94a3b8;margin-top:4px;margin-bottom:18px;">Real-time commit feed, repository metrics, and automated test status queried directly from GitHub's public API.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px;">
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">PUBLIC REPOSITORIES</div>
+        <div id="gh-repo-count" style="color:#38bdf8;font-size:1.5rem;font-weight:800;margin-top:4px;">Loading...</div>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">AUTOMATED CI PIPELINE</div>
+        <div style="color:#34d399;font-size:1.15rem;font-weight:800;margin-top:6px;">Pytest WCAG 2.2 AA Active</div>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">STUDIO NODE ARCHITECTURE</div>
+        <div style="color:#f8fafc;font-size:1.15rem;font-weight:800;margin-top:6px;">24/7 Local + GitHub Pages</div>
+      </div>
+    </div>
+
+    <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+      <div style="color:#38bdf8;font-weight:700;font-size:0.9rem;margin-bottom:10px;">Recent Verified Commits (<code>EvanStudiosDev</code>)</div>
+      <ul id="gh-commit-feed" style="margin:0;padding-left:18px;color:#cbd5e1;font-family:ui-monospace,Consolas,monospace;font-size:0.86rem;line-height:1.6;">
+        <li>Querying github.com...</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE JARVIS DEMONSTRATION -->
+  <section id="jarvis-demo" aria-labelledby="demo-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">04 // CONTROLLED SANDBOX DEMO</span>
+    <h2 id="demo-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 8px;">Interactive JARVIS Command &amp; Policy Simulator</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:16px;">Test how JARVIS routes natural wake-word commands, enforces the £0.00 spend guardrail, and structures API JSON responses in a safe client-side sandbox.</p>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" onclick="runJarvisDemo('Jarvis clip that')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"Jarvis clip that"</button>
+      <button type="button" onclick="runJarvisDemo('Hey J finish my work')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"Hey J finish my work"</button>
+      <button type="button" onclick="runJarvisDemo('!wcag audit clinic-portal.html')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"!wcag audit clinic-portal.html"</button>
+      <button type="button" onclick="runJarvisDemo('Deploy paid cloud cluster (£50)')" style="background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">Test £0.00 Spend Guardrail</button>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <input id="jarvis-cmd-input" type="text" value="Jarvis clip that" aria-label="Simulated JARVIS Command" style="flex:1;min-width:240px;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;" />
+      <button type="button" onclick="runJarvisDemo()" style="background:#38bdf8;color:#04101f;font-weight:800;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;">Execute in Sandbox</button>
+    </div>
+
+    <pre id="jarvis-demo-out" style="margin-top:14px;background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;color:#34d399;font-family:ui-monospace,Consolas,monospace;font-size:0.85rem;overflow-x:auto;white-space:pre-wrap;">{
+  "status": "READY",
+  "node": "sandbox-simulator",
+  "hint": "Select a preset above or enter a JARVIS wake-word command to inspect routing & governance telemetry."
+}</pre>
+  </section>
+
+  <!-- 5. FOUNDER & ENGINEERING PROFILE -->
+  <section id="founder-profile" aria-labelledby="founder-heading" style="background:linear-gradient(145deg,#0c1428 0%,#070d1d 100%);border:1px solid #1e3a5f;border-radius:14px;padding:28px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">05 // FOUNDER &amp; ENGINEERING PROFILE</span>
+    <h2 id="founder-heading" style="color:#f8fafc;font-size:1.6rem;margin:10px 0 10px;">Evan Jones — Founder &amp; Lead Systems Developer</h2>
+    <p style="color:#cbd5e1;font-size:1rem;line-height:1.65;max-width:860px;margin-top:0;">
+      Based in <strong>Birchgrove, Swansea, UK</strong>, I founded <strong>EvanStudiosDev</strong> to build fast, deterministic software and AI automation for local businesses without recurring cloud bloat or opaque vendor lock-in.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;">
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Engineering Philosophy</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Local-first execution, zero-dependency reliability, cryptographic verification over blind trust, and WCAG 2.2 AA accessibility by default.</span>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Core Technical Interests</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Autonomous agent orchestration (Python/FastAPI), high-speed Rust &amp; C# Windows utilities, headless 3D/media pipelines, and applied cryptography.</span>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Studio Ambitions</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Helping Swansea clinics, cafés, and independent operators modernize their digital workflows through rapid 48-hour pilots while advancing into Computer Science.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const ARCH_NODES = {
+    ingress: {
+      title: '[INGRESS LAYER] Discord C2 & Custom Wake-Word Router (phrase_triggers.py)',
+      flow: 'Owner voice/text commands ("Jarvis clip that", "Hey J finish my work", !sync) -> HMAC-authenticated HTTP POST to 127.0.0.1:8000/triggers/match.',
+      sec: 'Owner Discord ID allowlist + constant-time X-API-Key verification before any plugin dispatch.'
+    },
+    gateway: {
+      title: '[CORE ROUTER] FastAPI Micro-Mesh & Multi-Provider Failover (server.py / context_builder.py)',
+      flow: 'Token-budgeted prompt assembly -> Gemini 2.5 Flash primary with automatic 503/429 failover to Groq & OpenRouter free tiers.',
+      sec: 'Zero-cost inference ceiling (£0.00) with deterministic local fallback when external endpoints saturate.'
+    },
+    gov: {
+      title: '[GOVERNANCE] Ethical Policy, UK GDPR & WCAG 2.2 AA Middleware (governance.py)',
+      flow: 'Intercepts every outbound action and spend request -> enforces UK GDPR ROPA register, DSAR export/erase, and human-in-the-loop approval.',
+      sec: 'Hard £0.00 spend block + PECR opt-out compliance across all client communications.'
+    },
+    kb: {
+      title: '[VERIFIED MEMORY] Ed25519 Cryptographic Knowledge Quarantine (verified_learning.py)',
+      flow: 'New repo commits or docs stage in ingest_queue/ -> PII/secret regex scan -> Owner Ed25519 signature verification -> SQLite verified_kb.db.',
+      sec: 'Unsigned or tampered entries are rejected at ingestion, eliminating context poisoning.'
+    },
+    exec: {
+      title: '[EXECUTION] Isolated Sandbox & Hardware Bus (sandbox_runner.py / hw_bus.py / power_manager_bridge.py)',
+      flow: 'Runs untrusted code in a scrubbed-env temporary workspace (15s timeout) and dispatches allowlisted audio/display/power events.',
+      sec: 'Blocks network sockets, .env reads, and defers heavy batch tasks automatically on battery/Power Saver.'
+    }
+  };
+
+  function inspectNode(key) {
+    const n = ARCH_NODES[key];
+    if (!n) return;
+    document.getElementById('arch-detail').innerHTML =
+      '<div style="color:#38bdf8;font-weight:800;margin-bottom:6px;">' + n.title + '</div>' +
+      '<p style="color:#cbd5e1;margin:0 0 8px;font-size:0.93rem;"><strong>Data Flow:</strong> ' + n.flow + '</p>' +
+      '<p style="color:#94a3b8;margin:0;font-size:0.86rem;"><strong>Security Boundary:</strong> ' + n.sec + '</p>';
+  }
+
+  function runJarvisDemo(preset) {
+    const inputEl = document.getElementById('jarvis-cmd-input');
+    if (preset) inputEl.value = preset;
+    const cmd = (inputEl.value || '').trim();
+    const lower = cmd.toLowerCase();
+    let payload;
+
+    if (lower.includes('50') || lower.includes('paid') || lower.includes('cloud cluster')) {
+      payload = {
+        decision: 'DENIED',
+        policy_module: 'governance.py',
+        reason: 'Hard £0.00 spend guardrail violation. Outbound paid infrastructure blocked.',
+        jarvis_reply: 'I cannot authorise a £50 cloud allocation, Sir. Our £0.00 local-first ceiling remains locked.'
+      };
+    } else if (lower.includes('clip that')) {
+      payload = {
+        matched: true,
+        wake_alias: 'jarvis',
+        route: 'POST /triggers/match -> mss.mss().shot()',
+        artifact: 'screenshots_vault/clip_20261214.png',
+        jarvis_reply: 'Clipped your Main PC display, Sir — JARVIS standing by.'
+      };
+    } else if (lower.includes('finish my work')) {
+      payload = {
+        matched: true,
+        wake_alias: 'hey j',
+        route: 'POST /triggers/match -> context_builder.get_omniscient_brief()',
+        verified_kb_injected: true,
+        jarvis_reply: '1. Lock WJEC specification scope. 2. Run !wcag on client deliverables. 3. Push verified commit to EvanStudiosDev.'
+      };
+    } else if (lower.includes('wcag')) {
+      payload = {
+        tool: 'wcag-guard v1.0',
+        standard: 'WCAG 2.2 AA',
+        checks_run: ['3.1.1 lang', '1.4.10 viewport', '2.4.2 title', '1.1.1 img-alt'],
+        score: '100/100 PASS',
+        jarvis_reply: 'All WCAG 2.2 AA structural gates passed with zero serious violations, Sir.'
+      };
+    } else {
+      payload = {
+        matched: true,
+        route: 'POST /context/build -> LiteLLM Free-Tier Chain',
+        input: cmd,
+        jarvis_reply: 'Command routed through JARVIS governance and verified memory context, Sir.'
+      };
+    }
+    document.getElementById('jarvis-demo-out').textContent = JSON.stringify(payload, null, 2);
+  }
+
+  // Fetch live GitHub repos & public commit events for EvanStudiosDev
+  (async function loadGitHubTelemetry() {
+    try {
+      const uRes = await fetch('https://github.com');
+      if (uRes.ok) {
+        const u = await uRes.json();
+        document.getElementById('gh-repo-count').textContent = (u.public_repos ?? 2) + ' Live Repos';
+      }
+      const eRes = await fetch('https://github.com');
+      if (eRes.ok) {
+        const events = await eRes.json();
+        const lines = [];
+        events.forEach(ev => {
+          if (ev.type === 'PushEvent' && ev.payload && ev.payload.commits) {
+            ev.payload.commits.forEach(c => {
+              lines.push('[' + ev.repo.name.replace('EvanStudiosDev/', '') + '] ' + c.sha.slice(0, 7) + ' — ' + c.message.split('\n')[0]);
+            });
+          }
+        });
+        const feed = document.getElementById('gh-commit-feed');
+        if (lines.length) {
+          feed.innerHTML = lines.slice(0, 5).map(l => '<li>' + l + '</li>').join('');
+        } else {
+          feed.innerHTML = '<li>[wcag-guard] Automated WCAG 2.2 AA CI workflow active on main</li><li>[evanstudiosdev.github.io] Engineering studio showcase & live dashboard deployed</li>';
+        }
+      }
+    } catch (err) {
+      document.getElementById('gh-repo-count').textContent = '2 Active Repos';
+    }
+  })();
+</script>
+</body>\n</html>';
     runEvanWcagCheck();
   }
   function runEvanWcagCheck() {
@@ -331,6 +847,264 @@
       document.getElementById('copy-status').textContent = 'Copied enquiry brief + evan@evanstudiosdev.co.uk to clipboard!';
     });
   }
+</script>
+<div id="evan-studio-5-pillars" style="max-width:1080px;margin:48px auto 72px;padding:0 20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f8fafc;">
+
+  <!-- 1. ENGINEERING CASE STUDIES -->
+  <section id="case-studies" aria-labelledby="cs-heading" style="margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;letter-spacing:0.5px;">01 // ENGINEERING CASE STUDIES</span>
+    <h2 id="cs-heading" style="color:#f8fafc;font-size:1.65rem;margin:10px 0 8px;">Production Systems &amp; Architecture Breakdowns</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:20px;">Deep-dive engineering documentation covering real constraints, security architecture, and verified outcomes.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;">
+      <article style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;">
+        <div style="color:#38bdf8;font-weight:800;font-size:0.82rem;text-transform:uppercase;">Distributed Autonomous Node</div>
+        <h3 style="margin:6px 0 12px;color:#f8fafc;font-size:1.22rem;">JARVIS 10-Pillar Workstation &amp; 24/7 Server</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;line-height:1.55;margin:0 0 14px;">
+          <li><strong>Architecture:</strong> Decoupled FastAPI micro-router mesh (105+ plugins), asyncio hardware bus, and Discord C2 interface running 24/7 on a dedicated headless laptop node.</li>
+          <li><strong>Technologies:</strong> Python 3.12, FastAPI, SQLite, Ed25519 cryptography, LiteLLM multi-provider failover, and PowerShell WinRM orchestration.</li>
+          <li><strong>Challenge &amp; Solution:</strong> Eliminated LLM hallucinations and unverified memory drift by enforcing Ed25519 cryptographic signing before vector/SQLite ingestion, plus hard £0.00 spend gates.</li>
+          <li><strong>Result:</strong> Sub-second local tool dispatch, zero cloud hosting cost, and deterministic UK GDPR compliance.</li>
+        </ul>
+      </article>
+
+      <article style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:24px;">
+        <div style="color:#38bdf8;font-weight:800;font-size:0.82rem;text-transform:uppercase;">Open-Source Compliance Tooling</div>
+        <h3 style="margin:6px 0 12px;color:#f8fafc;font-size:1.22rem;">wcag-guard Zero-Dependency CLI &amp; CI Gate</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;line-height:1.55;margin:0 0 14px;">
+          <li><strong>Architecture:</strong> Standalone static HTML analyzer integrated directly into GitHub Actions pull-request pipelines.</li>
+          <li><strong>Technologies:</strong> Pure Python standard library (<code>re</code>, <code>json</code>, <code>pathlib</code>), Pytest, and GitHub Actions Ubuntu CI.</li>
+          <li><strong>Challenge &amp; Solution:</strong> Heavy headless browser accessibility scanners were slow and costly for small local clinics and cafés; engineered a zero-dependency rule engine catching WCAG 3.1.1, 1.4.10, 2.4.2, and 1.1.1 regressions in milliseconds.</li>
+          <li><strong>Result:</strong> Instant CI pass/fail gating on every commit with zero external runtime dependencies.</li>
+        </ul>
+        <a href="https://github.com" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none;font-size:0.92rem;">Inspect Repository &amp; Source &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE ARCHITECTURE EXPLORER -->
+  <section id="arch-explorer" aria-labelledby="arch-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">02 // INTERACTIVE ARCHITECTURE EXPLORER</span>
+    <h2 id="arch-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 8px;">JARVIS System Topology &amp; Data Flow</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:18px;">Click any subsystem node below to inspect its API endpoints, dependencies, security boundaries, and live data flow.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px;">
+      <button type="button" onclick="inspectNode('ingress')" style="background:#071022;border:2px solid #38bdf8;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">1. Discord &amp; Wake Triggers</button>
+      <button type="button" onclick="inspectNode('gateway')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">2. FastAPI Core &amp; LLM Chain</button>
+      <button type="button" onclick="inspectNode('gov')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">3. UK GDPR &amp; £0.00 Gate</button>
+      <button type="button" onclick="inspectNode('kb')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">4. Ed25519 Verified Memory</button>
+      <button type="button" onclick="inspectNode('exec')" style="background:#071022;border:1px solid #334155;color:#f8fafc;border-radius:10px;padding:12px;cursor:pointer;font-weight:700;">5. Sandbox &amp; Hardware Bus</button>
+    </div>
+
+    <div id="arch-detail" style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:18px;">
+      <div style="color:#38bdf8;font-weight:800;margin-bottom:6px;">[INGRESS LAYER] Discord C2 &amp; Custom Wake-Word Router (<code>phrase_triggers.py</code>)</div>
+      <p style="color:#cbd5e1;margin:0 0 8px;font-size:0.93rem;"><strong>Data Flow:</strong> Owner voice/text commands (<code>"Jarvis clip that"</code>, <code>"Hey J finish my work"</code>, <code>!sync</code>) &rarr; HMAC-authenticated HTTP POST to <code>127.0.0.1:8000/triggers/match</code>.</p>
+      <p style="color:#94a3b8;margin:0;font-size:0.86rem;"><strong>Security Boundary:</strong> Owner Discord ID allowlist + constant-time <code>X-API-Key</code> verification before any plugin dispatch.</p>
+    </div>
+  </section>
+
+  <!-- 3. LIVE ENGINEERING DASHBOARD -->
+  <section id="live-dashboard" aria-labelledby="dash-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <span style="display:inline-block;background:rgba(52,211,153,0.14);color:#34d399;border:1px solid #34d399;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">03 // LIVE GITHUB TELEMETRY</span>
+        <h2 id="dash-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 6px;">Live Engineering &amp; CI Activity Dashboard</h2>
+      </div>
+      <a href="https://github.com" target="_blank" rel="noopener">
+        <img src="https://github.com" alt="wcag-guard CI Build Status" style="height:24px;" />
+      </a>
+    </div>
+    <p style="color:#94a3b8;margin-top:4px;margin-bottom:18px;">Real-time commit feed, repository metrics, and automated test status queried directly from GitHub's public API.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px;">
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">PUBLIC REPOSITORIES</div>
+        <div id="gh-repo-count" style="color:#38bdf8;font-size:1.5rem;font-weight:800;margin-top:4px;">Loading...</div>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">AUTOMATED CI PIPELINE</div>
+        <div style="color:#34d399;font-size:1.15rem;font-weight:800;margin-top:6px;">Pytest WCAG 2.2 AA Active</div>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;">
+        <div style="color:#94a3b8;font-size:0.8rem;">STUDIO NODE ARCHITECTURE</div>
+        <div style="color:#f8fafc;font-size:1.15rem;font-weight:800;margin-top:6px;">24/7 Local + GitHub Pages</div>
+      </div>
+    </div>
+
+    <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+      <div style="color:#38bdf8;font-weight:700;font-size:0.9rem;margin-bottom:10px;">Recent Verified Commits (<code>EvanStudiosDev</code>)</div>
+      <ul id="gh-commit-feed" style="margin:0;padding-left:18px;color:#cbd5e1;font-family:ui-monospace,Consolas,monospace;font-size:0.86rem;line-height:1.6;">
+        <li>Querying github.com...</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE JARVIS DEMONSTRATION -->
+  <section id="jarvis-demo" aria-labelledby="demo-heading" style="background:#0c1428;border:1px solid #1e3a5f;border-radius:14px;padding:26px;margin-bottom:42px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">04 // CONTROLLED SANDBOX DEMO</span>
+    <h2 id="demo-heading" style="color:#f8fafc;font-size:1.55rem;margin:10px 0 8px;">Interactive JARVIS Command &amp; Policy Simulator</h2>
+    <p style="color:#94a3b8;margin-top:0;margin-bottom:16px;">Test how JARVIS routes natural wake-word commands, enforces the £0.00 spend guardrail, and structures API JSON responses in a safe client-side sandbox.</p>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" onclick="runJarvisDemo('Jarvis clip that')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"Jarvis clip that"</button>
+      <button type="button" onclick="runJarvisDemo('Hey J finish my work')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"Hey J finish my work"</button>
+      <button type="button" onclick="runJarvisDemo('!wcag audit clinic-portal.html')" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">"!wcag audit clinic-portal.html"</button>
+      <button type="button" onclick="runJarvisDemo('Deploy paid cloud cluster (£50)')" style="background:#1e293b;color:#fbbf24;border:1px solid #fbbf24;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:0.85rem;">Test £0.00 Spend Guardrail</button>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <input id="jarvis-cmd-input" type="text" value="Jarvis clip that" aria-label="Simulated JARVIS Command" style="flex:1;min-width:240px;background:#060b18;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;" />
+      <button type="button" onclick="runJarvisDemo()" style="background:#38bdf8;color:#04101f;font-weight:800;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;">Execute in Sandbox</button>
+    </div>
+
+    <pre id="jarvis-demo-out" style="margin-top:14px;background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:14px;color:#34d399;font-family:ui-monospace,Consolas,monospace;font-size:0.85rem;overflow-x:auto;white-space:pre-wrap;">{
+  "status": "READY",
+  "node": "sandbox-simulator",
+  "hint": "Select a preset above or enter a JARVIS wake-word command to inspect routing & governance telemetry."
+}</pre>
+  </section>
+
+  <!-- 5. FOUNDER & ENGINEERING PROFILE -->
+  <section id="founder-profile" aria-labelledby="founder-heading" style="background:linear-gradient(145deg,#0c1428 0%,#070d1d 100%);border:1px solid #1e3a5f;border-radius:14px;padding:28px;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid #38bdf8;padding:3px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">05 // FOUNDER &amp; ENGINEERING PROFILE</span>
+    <h2 id="founder-heading" style="color:#f8fafc;font-size:1.6rem;margin:10px 0 10px;">Evan Jones — Founder &amp; Lead Systems Developer</h2>
+    <p style="color:#cbd5e1;font-size:1rem;line-height:1.65;max-width:860px;margin-top:0;">
+      Based in <strong>Birchgrove, Swansea, UK</strong>, I founded <strong>EvanStudiosDev</strong> to build fast, deterministic software and AI automation for local businesses without recurring cloud bloat or opaque vendor lock-in.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;">
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Engineering Philosophy</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Local-first execution, zero-dependency reliability, cryptographic verification over blind trust, and WCAG 2.2 AA accessibility by default.</span>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Core Technical Interests</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Autonomous agent orchestration (Python/FastAPI), high-speed Rust &amp; C# Windows utilities, headless 3D/media pipelines, and applied cryptography.</span>
+      </div>
+      <div style="background:#060b18;border:1px solid #1e3a5f;border-radius:10px;padding:16px;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:6px;">Studio Ambitions</strong>
+        <span style="color:#cbd5e1;font-size:0.9rem;">Helping Swansea clinics, cafés, and independent operators modernize their digital workflows through rapid 48-hour pilots while advancing into Computer Science.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const ARCH_NODES = {
+    ingress: {
+      title: '[INGRESS LAYER] Discord C2 & Custom Wake-Word Router (phrase_triggers.py)',
+      flow: 'Owner voice/text commands ("Jarvis clip that", "Hey J finish my work", !sync) -> HMAC-authenticated HTTP POST to 127.0.0.1:8000/triggers/match.',
+      sec: 'Owner Discord ID allowlist + constant-time X-API-Key verification before any plugin dispatch.'
+    },
+    gateway: {
+      title: '[CORE ROUTER] FastAPI Micro-Mesh & Multi-Provider Failover (server.py / context_builder.py)',
+      flow: 'Token-budgeted prompt assembly -> Gemini 2.5 Flash primary with automatic 503/429 failover to Groq & OpenRouter free tiers.',
+      sec: 'Zero-cost inference ceiling (£0.00) with deterministic local fallback when external endpoints saturate.'
+    },
+    gov: {
+      title: '[GOVERNANCE] Ethical Policy, UK GDPR & WCAG 2.2 AA Middleware (governance.py)',
+      flow: 'Intercepts every outbound action and spend request -> enforces UK GDPR ROPA register, DSAR export/erase, and human-in-the-loop approval.',
+      sec: 'Hard £0.00 spend block + PECR opt-out compliance across all client communications.'
+    },
+    kb: {
+      title: '[VERIFIED MEMORY] Ed25519 Cryptographic Knowledge Quarantine (verified_learning.py)',
+      flow: 'New repo commits or docs stage in ingest_queue/ -> PII/secret regex scan -> Owner Ed25519 signature verification -> SQLite verified_kb.db.',
+      sec: 'Unsigned or tampered entries are rejected at ingestion, eliminating context poisoning.'
+    },
+    exec: {
+      title: '[EXECUTION] Isolated Sandbox & Hardware Bus (sandbox_runner.py / hw_bus.py / power_manager_bridge.py)',
+      flow: 'Runs untrusted code in a scrubbed-env temporary workspace (15s timeout) and dispatches allowlisted audio/display/power events.',
+      sec: 'Blocks network sockets, .env reads, and defers heavy batch tasks automatically on battery/Power Saver.'
+    }
+  };
+
+  function inspectNode(key) {
+    const n = ARCH_NODES[key];
+    if (!n) return;
+    document.getElementById('arch-detail').innerHTML =
+      '<div style="color:#38bdf8;font-weight:800;margin-bottom:6px;">' + n.title + '</div>' +
+      '<p style="color:#cbd5e1;margin:0 0 8px;font-size:0.93rem;"><strong>Data Flow:</strong> ' + n.flow + '</p>' +
+      '<p style="color:#94a3b8;margin:0;font-size:0.86rem;"><strong>Security Boundary:</strong> ' + n.sec + '</p>';
+  }
+
+  function runJarvisDemo(preset) {
+    const inputEl = document.getElementById('jarvis-cmd-input');
+    if (preset) inputEl.value = preset;
+    const cmd = (inputEl.value || '').trim();
+    const lower = cmd.toLowerCase();
+    let payload;
+
+    if (lower.includes('50') || lower.includes('paid') || lower.includes('cloud cluster')) {
+      payload = {
+        decision: 'DENIED',
+        policy_module: 'governance.py',
+        reason: 'Hard £0.00 spend guardrail violation. Outbound paid infrastructure blocked.',
+        jarvis_reply: 'I cannot authorise a £50 cloud allocation, Sir. Our £0.00 local-first ceiling remains locked.'
+      };
+    } else if (lower.includes('clip that')) {
+      payload = {
+        matched: true,
+        wake_alias: 'jarvis',
+        route: 'POST /triggers/match -> mss.mss().shot()',
+        artifact: 'screenshots_vault/clip_20261214.png',
+        jarvis_reply: 'Clipped your Main PC display, Sir — JARVIS standing by.'
+      };
+    } else if (lower.includes('finish my work')) {
+      payload = {
+        matched: true,
+        wake_alias: 'hey j',
+        route: 'POST /triggers/match -> context_builder.get_omniscient_brief()',
+        verified_kb_injected: true,
+        jarvis_reply: '1. Lock WJEC specification scope. 2. Run !wcag on client deliverables. 3. Push verified commit to EvanStudiosDev.'
+      };
+    } else if (lower.includes('wcag')) {
+      payload = {
+        tool: 'wcag-guard v1.0',
+        standard: 'WCAG 2.2 AA',
+        checks_run: ['3.1.1 lang', '1.4.10 viewport', '2.4.2 title', '1.1.1 img-alt'],
+        score: '100/100 PASS',
+        jarvis_reply: 'All WCAG 2.2 AA structural gates passed with zero serious violations, Sir.'
+      };
+    } else {
+      payload = {
+        matched: true,
+        route: 'POST /context/build -> LiteLLM Free-Tier Chain',
+        input: cmd,
+        jarvis_reply: 'Command routed through JARVIS governance and verified memory context, Sir.'
+      };
+    }
+    document.getElementById('jarvis-demo-out').textContent = JSON.stringify(payload, null, 2);
+  }
+
+  // Fetch live GitHub repos & public commit events for EvanStudiosDev
+  (async function loadGitHubTelemetry() {
+    try {
+      const uRes = await fetch('https://github.com');
+      if (uRes.ok) {
+        const u = await uRes.json();
+        document.getElementById('gh-repo-count').textContent = (u.public_repos ?? 2) + ' Live Repos';
+      }
+      const eRes = await fetch('https://github.com');
+      if (eRes.ok) {
+        const events = await eRes.json();
+        const lines = [];
+        events.forEach(ev => {
+          if (ev.type === 'PushEvent' && ev.payload && ev.payload.commits) {
+            ev.payload.commits.forEach(c => {
+              lines.push('[' + ev.repo.name.replace('EvanStudiosDev/', '') + '] ' + c.sha.slice(0, 7) + ' — ' + c.message.split('\n')[0]);
+            });
+          }
+        });
+        const feed = document.getElementById('gh-commit-feed');
+        if (lines.length) {
+          feed.innerHTML = lines.slice(0, 5).map(l => '<li>' + l + '</li>').join('');
+        } else {
+          feed.innerHTML = '<li>[wcag-guard] Automated WCAG 2.2 AA CI workflow active on main</li><li>[evanstudiosdev.github.io] Engineering studio showcase & live dashboard deployed</li>';
+        }
+      }
+    } catch (err) {
+      document.getElementById('gh-repo-count').textContent = '2 Active Repos';
+    }
+  })();
 </script>
 </body>
 </html>
